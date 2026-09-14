@@ -1,5 +1,45 @@
 /* WebMap Page Specific Styles */
 
+.ol-zoom {
+  top: 10px;
+  left: 10px;
+}
+
+.ol-zoom .ol-zoom-in,
+.ol-zoom .ol-zoom-out {
+  width: 26px;
+  height: 26px;
+  background: #8a3d28;
+  color: #f5ece6;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: background 0.2s;
+}
+
+.ol-zoom .ol-zoom-out {
+  margin-bottom: 0;
+}
+
+.ol-zoom .ol-zoom-in:hover,
+.ol-zoom .ol-zoom-out:hover {
+  background: #6b3a2c;
+}
+
+.ol-zoom .ol-zoom-in:focus,
+.ol-zoom .ol-zoom-out:focus {
+  outline: none;
+}
+
+.ol-zoom .ol-zoom-in:focus-visible,
+.ol-zoom .ol-zoom-out:focus-visible {
+  outline: 2px solid #d8a583;
+  outline-offset: 2px;
+}
+
 /* Garantir que o container ocupe toda a largura */
 .container {
   width: 100vw;

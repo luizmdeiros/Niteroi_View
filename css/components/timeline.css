@@ -183,36 +183,50 @@ input[type=range]:focus {
 #facts-button, #satellite-button {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs, 5px);
-  background: var(--color-primary-light, rgba(0, 120, 215, 0.1));
-  border: none;
-  border-radius: var(--border-radius-md, 4px);
-  padding: var(--spacing-xs, 4px) var(--spacing-md, 12px);
+  gap: 6px;
+  background: #f0e6da;
+  border: 1px solid #e0d2c0;
+  border-radius: 8px;
+  padding: 6px 14px;
   font-family: var(--font-family-secondary);
   font-size: var(--font-size-sm, 14px);
-  font-weight: var(--font-weight-medium, 500);
-  color: var(--color-primary-dark, #005a9e);
+  font-weight: 500;
+  color: #6b3a2c;
   cursor: pointer;
   transition: all 0.2s ease;
   min-height: 32px;
-  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #facts-button:hover, #satellite-button:hover {
-  background: var(--color-primary, #0078d7);
-  color: white;
+  background: #8a3d28;
+  border-color: #8a3d28;
+  color: #f5ece6;
+}
+
+#facts-button:active, #satellite-button:active {
+  background: #6b3a2c;
+  border-color: #6b3a2c;
+}
+
+#facts-button:focus {
   outline: none;
+}
+
+#facts-button:focus-visible, #satellite-button:focus-visible {
+  outline: 2px solid #d8a583;
+  outline-offset: 2px;
 }
 
 /* Estilo para botão de satélite ativo */
 #satellite-button.active {
-  background-color: #4CAF50;
-  color: white;
-  border-color: #3e8e41;
+  background-color: #8a3d28;
+  color: #f5ece6;
+  border-color: #6b3a2c;
 }
 
 #satellite-button.active .satellite-icon {
-  fill: white;
+  fill: #f5ece6;
 }
 
 .facts-icon, .satellite-icon {

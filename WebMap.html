@@ -242,16 +242,7 @@ updateBadgePosition(); // roda uma vez ao carregar
       title: 'Terreno',
       renderMode: 'image',
       updateWhileAnimating: false,
-      updateWhileInteracting: false,
-      // Simplificação baseada no zoom
-      style: function(feature, resolution) {
-        // Simplificar geometria em zoom baixo
-        if (resolution > 10) {
-          const simplified = feature.getGeometry().simplify(resolution * 1.5);
-          feature.setGeometry(simplified);
-        }
-        return style_Terreno_Niteroi_1(feature, resolution);
-      }
+      updateWhileInteracting: false
     });
 
     // Camada de relevo sombreado (imagem)

@@ -12,6 +12,7 @@
 /* Components */
 @import url('components/navigation.css');
 @import url('components/timeline.css');
+@import url('components/zoom.css');
 
 /* Pages */
 @import url('pages/index.css');
