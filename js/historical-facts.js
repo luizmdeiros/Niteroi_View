@@ -117,6 +117,14 @@ class HistoricalFactsManager {
     if (this.expanded) {
       this.factsButton.classList.add('expanded');
       this.factsPanel.classList.add('expanded');
+
+      // Acordeão: fecha o painel de Camadas se estiver aberto
+      const layersButton = document.getElementById('layers-button');
+      const layersPanel = document.getElementById('timeline-layers-panel');
+      if (layersButton && layersPanel) {
+        layersButton.classList.remove('expanded');
+        layersPanel.classList.remove('expanded');
+      }
     } else {
       this.factsButton.classList.remove('expanded');
       this.factsPanel.classList.remove('expanded');

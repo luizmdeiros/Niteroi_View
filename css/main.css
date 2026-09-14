@@ -13,6 +13,7 @@
 @import url('components/navigation.css');
 @import url('components/timeline.css');
 @import url('components/zoom.css');
+@import url('components/layers_panel.css');
 
 /* Pages */
 @import url('pages/index.css');

@@ -134,6 +134,8 @@ input[type=range]:focus {
   outline-offset: 0;
 }
 
+
+
 /* Mobile Responsiveness */
 @media (max-width: 600px) {
   #timeline-container {
@@ -180,7 +182,7 @@ input[type=range]:focus {
   margin-top: var(--spacing-sm);
 }
 
-#facts-button, #satellite-button {
+#facts-button, #satellite-button, #layers-button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -198,22 +200,22 @@ input[type=range]:focus {
   -webkit-tap-highlight-color: transparent;
 }
 
-#facts-button:hover, #satellite-button:hover {
+#facts-button:hover, #satellite-button:hover, #layers-button:hover {
   background: #8a3d28;
   border-color: #8a3d28;
   color: #f5ece6;
 }
 
-#facts-button:active, #satellite-button:active {
+#facts-button:active, #satellite-button:active, #layers-button:active {
   background: #6b3a2c;
   border-color: #6b3a2c;
 }
 
-#facts-button:focus {
+#facts-button:focus, #layers-button:focus {
   outline: none;
 }
 
-#facts-button:focus-visible, #satellite-button:focus-visible {
+#facts-button:focus-visible, #satellite-button:focus-visible, #layers-button:focus-visible {
   outline: 2px solid #d8a583;
   outline-offset: 2px;
 }
@@ -229,7 +231,7 @@ input[type=range]:focus {
   fill: #f5ece6;
 }
 
-.facts-icon, .satellite-icon {
+.facts-icon, .satellite-icon, .layers-icon {
   width: 18px;
   height: 18px;
   fill: currentColor;
@@ -237,19 +239,19 @@ input[type=range]:focus {
 }
 
 /* Rotação do ícone quando expandido */
-#facts-button.expanded .facts-icon {
+#facts-button.expanded .facts-icon, #layers-button.expanded .layers-icon {
   transform: rotate(180deg);
 }
 
 /* Painel de fatos históricos */
-#timeline-facts-panel {
+#timeline-facts-panel, #timeline-layers-panel {
   max-height: 0;
   overflow: hidden;
   margin-top: 5px;
 
 }
 
-#timeline-facts-panel.expanded {
+#timeline-facts-panel.expanded, #timeline-layers-panel.expanded {
   max-height: 300px;
   height: 300px; /* Altura fixa quando expandido */
   overflow-y: auto;
@@ -409,6 +411,11 @@ input[type=range]:focus {
 
 /* Responsividade para telas pequenas */
 @media screen and (max-width: 576px) {
+  #layers-list-container {
+    max-height: 300px;
+    height: 300px;
+  }
+
   #timeline-facts-panel.expanded {
     max-height: 300px;
     height: 300px; /* Altura reduzida em telas pequenas */
@@ -537,3 +544,5 @@ input[type=range]:focus {
   color: var(--text-secondary, #666);
   font-style: italic;
 }
+
+

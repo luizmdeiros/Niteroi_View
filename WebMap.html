@@ -74,24 +74,35 @@
       </div>
     </div>
     
-    <!-- Botões de controle -->
     <div id="timeline-controls">
-      <!-- Botão de expansão para fatos históricos -->
-      <div id="timeline-facts-toggle">
-        <button id="facts-button">
-          <span>Fatos Históricos</span>
-          <svg class="facts-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
-        </button>
-      </div>
-      
-      <!-- Botão para alternar camada de satélite -->
-      <div id="satellite-toggle">
-        <button id="satellite-button">
-          <span>Satélite</span>
-          <svg class="satellite-icon" viewBox="0 0 24 24"><path d="M5,18L8.5,13.5L11,16.5L14.5,12L19,18M17,7A3,3 0 0,1 20,10A3,3 0 0,1 17,13A3,3 0 0,1 14,10A3,3 0 0,1 17,7M17,9A1,1 0 0,0 16,10A1,1 0 0,0 17,11A1,1 0 0,0 18,10A1,1 0 0,0 17,9Z"></path></svg>
-        </button>
-      </div>
-    </div>
+  <div id="timeline-facts-toggle">
+    <button id="facts-button">
+      <span>Fatos</span>
+      <svg class="facts-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
+    </button>
+  </div>
+
+  <div id="timeline-layers-toggle">
+    <button id="layers-button">
+      <span>Camadas</span>
+      <svg class="layers-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
+    </button>
+  </div>
+
+  <div id="satellite-toggle">
+    <button id="satellite-button">
+      <span>Satélite</span>
+      <svg class="satellite-icon" viewBox="0 0 24 24"><path d="M5,18L8.5,13.5L11,16.5L14.5,12L19,18M17,7A3,3 0 0,1 20,10A3,3 0 0,1 17,13A3,3 0 0,1 14,10A3,3 0 0,1 17,7M17,9A1,1 0 0,0 16,10A1,1 0 0,0 17,11A1,1 0 0,0 18,10A1,1 0 0,0 17,9Z"></path></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Painel expansível de camadas, mesmo padrão do painel de fatos históricos -->
+<div id="timeline-layers-panel">
+  <div id="layers-list-container">
+    <!-- itens de camada inseridos via JS pelo LayerManager -->
+  </div>
+</div>
     
     <!-- Painel expansível de fatos históricos -->
     <div id="timeline-facts-panel">
@@ -114,6 +125,7 @@
   <script src="data/Area_Urbana_4.js"></script>
   <script src="data/Logradouros_6.js"></script>
   <script src="data/EdifciosHistricos_7.js"></script>
+  <script src="data/Limite_de_bairros_4.js"></script>
   <script src="styles/Agua_Niteroi_0_style.js"></script>
   <script src="styles/Terreno_Niteroi_1_style.js"></script>
   <script src="styles/Lagunas_2_style.js"></script>
@@ -121,8 +133,10 @@
   <script src="styles/Logradouros_6_style_Margin.js"></script>
   <script src="styles/Logradouros_6_style.js"></script>
   <script src="styles/EdifciosHistricos_7_style.js"></script>
+  <script src="styles/Limite_de_bairros_4_style.js"></script>
   <script src="js/popups.js"></script>
   <script src="js/historical-facts.js"></script>
+  <script src="js/layers.js"></script>
   <script>
     // Função para gerar ticks de anos responsivos
 function renderTimelineTicks() {
@@ -310,6 +324,22 @@ let logradourosLayer = new ol.layer.Vector({
   declutter: true
 });
 
+// Limite de Bairros
+const limiteBairrosSource = new ol.source.Vector({
+  features: new ol.format.GeoJSON().readFeatures(
+    json_Limite_de_bairros_4,
+    { featureProjection: 'EPSG:3857' }
+  )
+});
+
+const limiteBairrosLayer = new ol.layer.Vector({
+  source: limiteBairrosSource,
+  style: style_Limite_de_bairros_4,
+  title: 'Limite de Bairros',
+  renderer: 'webgl',
+  declutter: true
+});
+
     let timelineUpdateTimeout;
     function atualizarCamadasTemporaisDebounced(ano) {
       clearTimeout(timelineUpdateTimeout);
@@ -354,6 +384,7 @@ let logradourosLayer = new ol.layer.Vector({
         logradourosMarginLayer, // Margem primeiro
         logradourosLayer,       // Traço depois
         edifLayer,
+        limiteBairrosLayer,
         googleSatellite  // Adicionando a camada do Google Maps
       ],
       view: new ol.View({
@@ -410,19 +441,15 @@ let logradourosLayer = new ol.layer.Vector({
     
     // Inicializa o sistema de busca
     const searchManager = new SearchManager(map, logradourosLayer, edifLayer);
-    
-    // Controle de camada de satélite
-    const satelliteButton = document.getElementById('satellite-button');
-    satelliteButton.addEventListener('click', function() {
-      // Alterna a visibilidade da camada de satélite
-      const isVisible = googleSatellite.getVisible();
-      googleSatellite.setVisible(!isVisible);
-      
-      // Atualiza a aparência do botão
-      this.classList.toggle('active');
-      
-      // Ajusta a opacidade das camadas base quando o satélite está ativo
-      if (!isVisible) {
+
+    // Função central que liga/desliga o satélite e mantém o atalho e o
+    // item dentro do painel de Camadas sincronizados entre si.
+    function alternarSatelite(ativar) {
+      googleSatellite.setVisible(ativar);
+      satelliteButton.classList.toggle('active', ativar);
+      layerManager.setActive('satellite', ativar);
+
+      if (ativar) {
         // Satélite ativado: reduz a opacidade das camadas base
         aguaLayer.setOpacity(0.6);
         terrenoLayer.setOpacity(0.6);
@@ -439,9 +466,53 @@ let logradourosLayer = new ol.layer.Vector({
         lagunasLayer.setOpacity(1);
         areaUrbanaLayer.setOpacity(1);
       }
-      
+
       // Força uma atualização das camadas temporais para garantir boa visualização
       atualizarCamadasTemporais(anoAtual);
+    }
+
+    // Painel de Camadas (largura total, embutido na timeline, com sub-abas)
+    const layerManager = new LayerManager(map, 'layers-list-container', [
+      {
+        key: 'vetoriais',
+        label: 'Vetoriais',
+        items: [
+          { key: 'edificios', label: 'Edifícios Históricos', layer: edifLayer },
+          { key: 'logradouros', label: 'Logradouros (ruas)', layer: logradourosLayer,
+            onToggle: (ativo) => logradourosMarginLayer.setVisible(ativo) },
+          { key: 'area-urbana', label: 'Área Urbana', layer: areaUrbanaLayer },
+          { key: 'limite-bairros', label: 'Limite de Bairros', layer: limiteBairrosLayer },
+
+        ]
+      },
+      { key: 'mapas-antigos', label: 'Mapas antigos', items: [] },
+      { key: 'imagens-aereas', label: 'Imagens aéreas', items: [
+                  { key: 'satellite', label: 'Satélite', layer: googleSatellite,
+            onToggle: (ativo) => alternarSatelite(ativo) }
+      ] }
+    ]);
+
+    // Botão-atalho de satélite (fora do painel), sincronizado com o item acima
+    const satelliteButton = document.getElementById('satellite-button');
+    satelliteButton.addEventListener('click', function() {
+      alternarSatelite(!googleSatellite.getVisible());
+    });
+
+    // Toggle do painel de Camadas + fecha o painel de Fatos Históricos (acordeão)
+    const layersButton = document.getElementById('layers-button');
+    const layersPanel = document.getElementById('timeline-layers-panel');
+    const factsButtonEl = document.getElementById('facts-button');
+    const factsPanelEl = document.getElementById('timeline-facts-panel');
+
+    layersButton.addEventListener('click', function() {
+      const abrindo = !layersPanel.classList.contains('expanded');
+      layersPanel.classList.toggle('expanded', abrindo);
+      layersButton.classList.toggle('expanded', abrindo);
+
+      if (abrindo) {
+        factsPanelEl.classList.remove('expanded');
+        factsButtonEl.classList.remove('expanded');
+      }
     });
   </script>
 </body>
