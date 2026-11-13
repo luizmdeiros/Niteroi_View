@@ -1,0 +1,7 @@
+[
+  { "ano": 1970, "habitantes": 324246, "fonte": "Censo IBGE 1970" },
+  { "ano": 1980, "habitantes": 397135, "fonte": "Censo IBGE 1980" },
+  { "ano": 1991, "habitantes": 436155, "fonte": "Censo IBGE 1991" },
+  { "ano": 2000, "habitantes": 459451, "fonte": "Censo IBGE 2000" },
+  { "ano": 2010, "habitantes": 487562, "fonte": "Censo IBGE 2010" }
+]

@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
   <link href="css/main.css" rel="stylesheet" type="text/css">
+  <link href="css/components/context-card-toggle.css" rel="stylesheet" type="text/css">
 
 
 </head>
@@ -64,7 +65,34 @@
     </nav>
   </header>
     <!-- Hero Section -->
-  <div id="map"></div>
+  <div id="map">
+    <!-- Card de contexto do ano: população e prefeito, atualiza com a timeline.
+         Começa recolhido (só o botão aparece); o clique no botão expande/recolhe. -->
+    <div id="context-card" class="collapsed">
+      <button type="button" id="context-card-toggle" aria-expanded="false"
+              aria-label="Contexto do ano: população e prefeito"
+              title="Mostrar população e prefeito do ano selecionado">
+        <svg class="context-toggle-icon" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg>
+        <span class="context-toggle-label">Contexto</span>
+        <svg class="context-toggle-chevron" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
+      </button>
+      <div id="context-card-year"></div>
+      <div class="context-card-row">
+        <svg class="context-icon" viewBox="0 0 24 24"><path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"></path></svg>
+        <div>
+          <div id="context-populacao-valor" class="context-value">—</div>
+          <div id="context-populacao-fonte" class="context-sub"></div>
+        </div>
+      </div>
+      <div class="context-card-row">
+        <svg class="context-icon" viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"></path></svg>
+        <div>
+          <div id="context-prefeito-valor" class="context-value">—</div>
+          <div id="context-prefeito-fonte" class="context-sub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="timeline-container">
     <div id="timeline-flex-row">
       <div id="timeline-slider-col">
@@ -104,10 +132,23 @@
   </div>
 </div>
     
-    <!-- Painel expansível de fatos históricos -->
+    <!-- Painel expansível de fatos históricos, agora com sub-abas Fatos/Prefeitos -->
     <div id="timeline-facts-panel">
-      <div id="facts-container">
-        <!-- Os cards de fatos serão inseridos aqui dinamicamente -->
+      <div class="facts-subtabs">
+        <button type="button" class="facts-subtab active" data-subtab="fatos">Fatos</button>
+        <button type="button" class="facts-subtab" data-subtab="prefeitos">Prefeitos</button>
+      </div>
+
+      <div id="facts-subtab-fatos" class="facts-subtab-content active">
+        <div id="facts-container">
+          <!-- Os cards de fatos serão inseridos aqui dinamicamente -->
+        </div>
+      </div>
+
+      <div id="facts-subtab-prefeitos" class="facts-subtab-content">
+        <div id="prefeito-detail-container">
+          <!-- A ficha do prefeito ativo é inserida aqui pelo PrefeitosManager -->
+        </div>
       </div>
     </div>
   </div>
@@ -136,6 +177,7 @@
   <script src="styles/Limite_de_bairros_4_style.js"></script>
   <script src="js/popups.js"></script>
   <script src="js/historical-facts.js"></script>
+  <script src="js/prefeitos.js"></script>
   <script src="js/layers.js"></script>
   <script>
     // Função para gerar ticks de anos responsivos
@@ -371,7 +413,7 @@ const limiteBairrosLayer = new ol.layer.Vector({
       updateWhileInteracting: false,
       preload: 1
     });
-    
+
     // Mapa
     const map = new ol.Map({
       target: 'map',
@@ -398,6 +440,99 @@ const limiteBairrosLayer = new ol.layer.Vector({
         constrainOnlyCenter: false
       })
     });
+
+    // ---------------------------------------------------------------
+    // MAPAS ANTIGOS (raster).
+    // Se `catalogoId` corresponder a um item em `catalogo.json`,
+    // título, autoria, escala, acervo, cota e link vêm automaticamente.
+    // ---------------------------------------------------------------
+    const MAPAS_ANTIGOS = [
+      {
+        key: 'planta-1833',
+        catalogoId: 'm127',
+        label: 'Planta Topográfica de 1833',
+        ano: 1833,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1833.webp',
+        extent: [-4802846.2, -2623318.7, -4796434.6, -2614516.3],
+        fonte: 'Biblioteca Nacional'
+      },
+      {
+        key: 'mapa-1892',
+        catalogoId: 'm003',
+        label: 'Planta da Cidade de Nictheroy (1892)',
+        ano: 1892,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1892.webp',
+        extent: [-4804193.0, -2623484.6, -4793356.5, -2612194.7],
+        fonte: 'Arquivo Nacional'
+      },
+      {
+        key: 'mapa-1912',
+        catalogoId: 'm097',
+        label: 'Mapa de Niterói (1912)',
+        ano: 1912,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1912.webp',
+        extent: [-4805380.8, -2624372.3, -4792431.9, -2612011.4],
+        fonte: 'Biblioteca Nacional'
+      },
+      {
+        key: 'mapa-1922',
+        catalogoId: 'm050',
+        label: 'Baía de Guanabara — Min. da Marinha (1922)',
+        ano: 1922,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1922.webp',
+        extent: [-4826670.0, -2629130.2, -4797018.1, -2586677.4],
+        fonte: 'Arquivo Nacional'
+      },
+      {
+        key: 'mapa-1930',
+        catalogoId: 'm004',
+        label: 'Planta da Cidade de Niterói (1930)',
+        ano: 1930,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1930.webp',
+        extent: [-4803518.2, -2625746.8, -4792512.4, -2612941.5],
+        fonte: 'Arquivo Nacional',
+        georref: { nota: 'EPSG:3857 · Georref. aproximada (transformação afim)' }
+      },
+      {
+        key: 'mapa-1933',
+        catalogoId: 'm005',
+        label: 'Carta Nictheroy — Serv. Geográfico do Exército (1933)',
+        ano: 1933,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1933.webp',
+        extent: [-4809020.3, -2632701.5, -4787187.4, -2606599.7],
+        fonte: 'Arquivo Nacional'
+      },
+      {
+        key: 'mapa-1947',
+        catalogoId: 'm006',
+        label: 'Planta de Niterói — PMN (1947)',
+        ano: 1947,
+        tipo: 'imagem',
+        url: 'data/raster/planta_1947.webp',
+        extent: [-4802322.6, -2622649.0, -4795109.1, -2613949.1],
+        fonte: 'Arquivo Nacional'
+      }
+    ];
+
+    function criarCamadaRaster(m) {
+      const eTiles = m.tipo === 'tiles';
+      const source = eTiles
+        ? new ol.source.XYZ({ url: m.url, minZoom: m.minZoom, maxZoom: m.maxZoom, attributions: m.fonte })
+        : new ol.source.ImageStatic({ url: m.url, imageExtent: m.extent, projection: 'EPSG:3857', attributions: m.fonte });
+      const Classe = eTiles ? ol.layer.Tile : ol.layer.Image;
+      return new Classe({ source, visible: false, opacity: 0.8, title: m.label });
+    }
+
+    // Fica acima da Área Urbana e abaixo de ruas/edifícios/bairros
+    const camadasMapasAntigos = MAPAS_ANTIGOS.map(m => ({ ...m, layer: criarCamadaRaster(m) }));
+    const idxBaseRaster = map.getLayers().getArray().indexOf(areaUrbanaLayer) + 1;
+    camadasMapasAntigos.forEach((m, i) => map.getLayers().insertAt(idxBaseRaster + i, m.layer));
 
     // Atualiza todas as camadas temporais conforme o ano
     function atualizarCamadasTemporais(ano) {
@@ -429,68 +564,148 @@ const limiteBairrosLayer = new ol.layer.Vector({
     const timeline = document.getElementById('timeline');
     timeline.addEventListener('input', function() {
       anoAtual = parseInt(this.value);
-      atualizarCamadasTemporaisDebounced(anoAtual); // Usar versão com debounce
+      atualizarCamadasTemporaisDebounced(anoAtual);
       renderTimelineTicks();
     });
 
-    // Inicializa o sistema de popups (apenas para Logradouros e Edifícios Históricos)
+    // Inicializa popups, fatos, prefeitos e busca
     const popupManager = new PopupManager(map, logradourosLayer, edifLayer);
-    
-    // Carrega o sistema de fatos históricos com referência ao mapa
     const factsManager = new HistoricalFactsManager(timeline, map);
-    
-    // Inicializa o sistema de busca
+    const prefeitosManager = new PrefeitosManager(timeline);
     const searchManager = new SearchManager(map, logradourosLayer, edifLayer);
 
-    // Função central que liga/desliga o satélite e mantém o atalho e o
-    // item dentro do painel de Camadas sincronizados entre si.
+    // Sincroniza o botão-atalho de Satélite e o painel de Camadas
     function alternarSatelite(ativar) {
       googleSatellite.setVisible(ativar);
       satelliteButton.classList.toggle('active', ativar);
       layerManager.setActive('satellite', ativar);
 
       if (ativar) {
-        // Satélite ativado: reduz a opacidade das camadas base
         aguaLayer.setOpacity(0.6);
         terrenoLayer.setOpacity(0.6);
         lagunasLayer.setOpacity(0.6);
         areaUrbanaLayer.setOpacity(0.8);
-        // Mantém as camadas temporais visíveis por cima do satélite
         logradourosMarginLayer.setOpacity(1);
         logradourosLayer.setOpacity(1);
         edifLayer.setOpacity(1);
       } else {
-        // Satélite desativado: restaura a opacidade das camadas base
         aguaLayer.setOpacity(1);
         terrenoLayer.setOpacity(1);
         lagunasLayer.setOpacity(1);
         areaUrbanaLayer.setOpacity(1);
       }
 
-      // Força uma atualização das camadas temporais para garantir boa visualização
+      layerManager.syncOpacity('area-urbana');
       atualizarCamadasTemporais(anoAtual);
     }
 
-    // Painel de Camadas (largura total, embutido na timeline, com sub-abas)
+    // Painel de Camadas
     const layerManager = new LayerManager(map, 'layers-list-container', [
       {
         key: 'vetoriais',
         label: 'Vetoriais',
         items: [
-          { key: 'edificios', label: 'Edifícios Históricos', layer: edifLayer },
-          { key: 'logradouros', label: 'Logradouros (ruas)', layer: logradourosLayer,
-            onToggle: (ativo) => logradourosMarginLayer.setVisible(ativo) },
-          { key: 'area-urbana', label: 'Área Urbana', layer: areaUrbanaLayer },
-          { key: 'limite-bairros', label: 'Limite de Bairros', layer: limiteBairrosLayer },
-
+          {
+            key: 'edificios',
+            label: 'Edifícios Históricos',
+            tag: 'Pontos',
+            subtitulo: 'Camada temporal · 1820–2020',
+            layer: edifLayer,
+            opacity: true,
+            meta: {
+              'Tipo': 'Vetorial (pontos)',
+              'Comportamento': 'Filtrado pelo ano selecionado na linha do tempo',
+              'Interação': 'Clique no mapa para abrir ficha do edifício'
+            }
+          },
+          {
+            key: 'logradouros',
+            label: 'Logradouros (ruas)',
+            tag: 'Linhas',
+            subtitulo: 'Camada temporal · 1820–2020',
+            layer: logradourosLayer,
+            opacity: true,
+            onToggle: (ativo) => logradourosMarginLayer.setVisible(ativo),
+            meta: {
+              'Tipo': 'Vetorial (linhas)',
+              'Comportamento': 'Filtrado por data de abertura e fechamento da via',
+              'Interação': 'Clique na via para ver histórico do logradouro'
+            }
+          },
+          {
+            key: 'area-urbana',
+            label: 'Área Urbana',
+            tag: 'Polígonos',
+            subtitulo: 'Expansão urbana · 1820–2020',
+            layer: areaUrbanaLayer,
+            opacity: true,
+            meta: {
+              'Tipo': 'Vetorial (polígonos)',
+              'Comportamento': 'Mancha urbana acumulada até o ano da linha do tempo'
+            }
+          },
+          {
+            key: 'limite-bairros',
+            label: 'Limite de Bairros',
+            tag: 'Polígonos',
+            subtitulo: 'Divisão administrativa atual',
+            layer: limiteBairrosLayer,
+            opacity: true,
+            meta: {
+              'Tipo': 'Vetorial (polígonos)',
+              'Comportamento': 'Camada de referência estática'
+            }
+          }
         ]
       },
-      { key: 'mapas-antigos', label: 'Mapas antigos', items: [] },
-      { key: 'imagens-aereas', label: 'Imagens aéreas', items: [
-                  { key: 'satellite', label: 'Satélite', layer: googleSatellite,
-            onToggle: (ativo) => alternarSatelite(ativo) }
-      ] }
+      {
+        key: 'mapas-antigos',
+        label: 'Mapas antigos',
+        items: camadasMapasAntigos.map(m => ({
+          key: m.key,
+          catalogoId: m.catalogoId,
+          label: m.label,
+          ano: m.ano,
+          fonte: m.fonte,
+          extent: m.extent,
+          georref: m.georref,
+          licenca: m.licenca,
+          layer: m.layer,
+          opacity: true
+        }))
+      },
+      {
+        key: 'imagens-aereas',
+        label: 'Imagens aéreas',
+        items: [
+          {
+            key: 'satellite',
+            label: 'Satélite (Google)',
+            tag: 'Orbital',
+            subtitulo: 'Imagem de satélite atual · ajusta transparência da base',
+            layer: googleSatellite,
+            opacity: true,
+            onToggle: (ativar) => alternarSatelite(ativar),
+            meta: {
+              'Fonte': 'Google Maps Satellite (XYZ)',
+              'Projeção': 'EPSG:3857 (Web Mercator)'
+            }
+          }
+        ]
+      }
     ]);
+
+    // Carrega o catalogo.json e vincula os metadados aos mapas antigos
+    fetch('catalogo.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.itens)) {
+          layerManager.setCatalogo(data.itens);
+        }
+      })
+      .catch(() => {
+        // Mantém os metadados locais caso o catálogo não esteja acessível
+      });
 
     // Botão-atalho de satélite (fora do painel), sincronizado com o item acima
     const satelliteButton = document.getElementById('satellite-button');
@@ -514,6 +729,23 @@ const limiteBairrosLayer = new ol.layer.Vector({
         factsButtonEl.classList.remove('expanded');
       }
     });
+  </script>
+  <script>
+    // Context-card recolhível: começa recolhido; o botão expande/recolhe.
+    // Os campos continuam sendo atualizados pela timeline mesmo com o card recolhido.
+    (function () {
+      const card = document.getElementById('context-card');
+      const toggle = document.getElementById('context-card-toggle');
+      if (!card || !toggle) return;
+
+      toggle.addEventListener('click', function () {
+        const recolhido = card.classList.toggle('collapsed');
+        toggle.setAttribute('aria-expanded', String(!recolhido));
+        toggle.title = recolhido
+          ? 'Mostrar população e prefeito do ano selecionado'
+          : 'Recolher';
+      });
+    })();
   </script>
 </body>
 </html>

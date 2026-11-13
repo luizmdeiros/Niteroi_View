@@ -1,174 +1,194 @@
 /**
- * Iconografia.js
- * Script para gerenciar a funcionalidade da página de Iconografia do projeto Niterói View
- * Versão atualizada para trabalhar com miniaturas e imagens completas
+ * Iconografia - Geo-História Niterói
+ * Busca, filtros, cards e item ampliado, a partir de data/catalogo.js (ou catalogo.json).
+ * Também lê o formato antigo (data/iconografia.json, chave "imagens").
  */
+(function () {
+  const DATA = "data/catalogo.json", IMG = "images/iconografia/";
+  const $ = s => document.querySelector(s);
+  const N = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const S = { q: "", tipo: "", tema: "", per: "", ord: "data-asc" };
+  const P = [["Até 1700", "0-1700"], ["1701–1800", "1701-1800"], ["1801–1850", "1801-1850"], ["1851–1900", "1851-1900"],
+    ["1901–1950", "1901-1950"], ["1951–2000", "1951-2000"], ["2001–atual", "2001-9999"]];
+  const MES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+  const cmp = (a, b) => a.titulo.localeCompare(b.titulo, "pt-BR", { sensitivity: "base", numeric: true });
+  const ORD = {
+    "data-asc": (a, b) => (a.ano || 9999) - (b.ano || 9999) || cmp(a, b),
+    "data-desc": (a, b) => (b.ano || -1) - (a.ano || -1) || cmp(a, b),
+    "az": cmp,
+    "za": (a, b) => cmp(b, a)
+  };
+  const grid = $("#grid"), dlg = $("#dlg"), vw = $("#vw"), vi = $("#vi"), mt = $("#mt");
+  let D = [], L = [], cur = null, viaClick = false, V = { s: 1, x: 0, y: 0 };
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Selecionar elementos do DOM
-    const filtros = document.querySelectorAll('.filtro-btn');
-    const galeriaContainer = document.querySelector('.galeria-container');
-    const modal = document.getElementById('imagem-modal');
-    const modalImg = document.getElementById('modal-img');
-    const modalTitulo = document.getElementById('modal-titulo');
-    const modalLegenda = document.getElementById('modal-legenda');
-    const fecharModal = document.querySelector('.fechar-modal');
-    
-    // Carregar dados do JSON
-    carregarImagensDoJSON();
-    
-    // Função para carregar imagens do arquivo JSON
-    function carregarImagensDoJSON() {
-        fetch('data/iconografia.json')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Erro ao carregar o arquivo JSON: ' + response.status);
-                }
-                return response.json();
-            })
-            .then(data => {
-                // Limpar a galeria existente
-                galeriaContainer.innerHTML = '';
-                
-                // Adicionar cada imagem à galeria
-                data.imagens.forEach(imagem => {
-                    adicionarImagemNaGaleria(imagem);
-                });
-                
-                // Adicionar eventos de clique às imagens após carregá-las
-                adicionarEventosClique();
-            })
-            .catch(error => {
-                console.error('Erro ao carregar as imagens:', error);
-                galeriaContainer.innerHTML = `
-                    <div class="erro-carregamento">
-                        <p>Não foi possível carregar as imagens. Por favor, tente novamente mais tarde.</p>
-                        <p>Erro: ${error.message}</p>
-                    </div>
-                `;
-            });
-    }
-    
-    // Função para adicionar uma imagem na galeria
-    function adicionarImagemNaGaleria(imagem) {
-        const imagemElement = document.createElement('div');
-        imagemElement.className = 'galeria-item';
-        imagemElement.setAttribute('data-periodo', imagem.periodo);
-        imagemElement.setAttribute('data-id', imagem.id);
-        
-        // Verificar se estamos usando o novo formato com arquivos separados para thumb e full
-        const thumbSrc = imagem.arquivos ? 
-            `images/iconografia/${imagem.arquivos.thumb}` : 
-            `images/iconografia/${imagem.arquivo}`;
-            
-        const fullSrc = imagem.arquivos ? 
-            `images/iconografia/${imagem.arquivos.full}` : 
-            `images/iconografia/${imagem.arquivo}`;
-        
-        // Criar o HTML da imagem com seus metadados
-        const legenda = `
-            <p><strong>Título:</strong> ${imagem.titulo}</p>
-            <p><strong>Ano:</strong> ${imagem.ano}</p>
-            <p><strong>Autor:</strong> ${imagem.autor}</p>
-            <p><strong>Fonte:</strong> ${imagem.fonte}</p>
-            <p>${imagem.descricao}</p>
-        `;
-        
-        imagemElement.innerHTML = `
-            <img src="${thumbSrc}" 
-                 alt="${imagem.titulo}" 
-                 data-full="${fullSrc}"
-                 data-legenda="${legenda}" 
-                 loading="lazy">
-            <div class="galeria-info">
-                <h3>${imagem.titulo}</h3>
-                <p>${imagem.ano}</p>
-            </div>
-        `;
-        
-        galeriaContainer.appendChild(imagemElement);
-    }
-    
-    // Adicionar evento de clique aos botões de filtro
-    filtros.forEach(filtro => {
-        filtro.addEventListener('click', function() {
-            // Remover classe ativa de todos os filtros
-            filtros.forEach(f => f.classList.remove('ativo'));
-            
-            // Adicionar classe ativa ao filtro clicado
-            this.classList.add('ativo');
-            
-            // Obter o valor do filtro
-            const filtroValor = this.getAttribute('data-filtro');
-            
-            // Filtrar as imagens
-            filtrarImagens(filtroValor);
-        });
+  function norm(x) {
+    const a = x.arquivos || {};
+    const p = f => f ? (/^(https?:|\/|images\/)/.test(f) ? f : IMG + f) : "";
+    const full = p(x.img || a.full || x.arquivo);
+    return {
+      id: String(x.id), tipo: x.tipo || "Fotografia", titulo: x.titulo || "Sem título",
+      data: x.data || String(x.ano || ""), ano: +((String(x.ano || x.data).match(/\d{4}/) || [0])[0]),
+      autor: x.autor || "", acervo: x.acervo || x.fonte || "", cota: x.cota || "", local: x.local || "",
+      escala: x.escala || "", geo: x.geo ? 1 : 0, dir: x.dir || "", temas: x.temas || [],
+      desc: x.descricao || x.desc || "", traducao: x.traducao || "", editor: x.editor || "", subtipo: x.subtipo || "",
+      confeccao: x.confeccao || "", impressao: x.impressao || "", pais: x.pais || "", idioma: x.idioma || "",
+      suporte: x.suporte || "", dimensoes: x.dimensoes || "", link: x.link || "",
+      img: full, th: p(x.th || a.thumb) || full
+    };
+  }
+  const media = (it, src) => src ? `<img src="${src}" alt="${it.tipo}: ${it.titulo}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:'Imagem indisponível'}))">` : `<span class="noimg">Sem imagem</span>`;
+  const tags = a => a.map(t => `<span class="tag">${t}</span>`).join("");
+  const url = it => location.href.split("#")[0] + "#" + encodeURIComponent(it.id);
+
+  function filt() {
+    const t = N(S.q).split(/\s+/).filter(Boolean), p = S.per && S.per.split("-").map(Number);
+    L = D.filter(i => (!S.tipo || i.tipo === S.tipo) && (!S.tema || i.temas.includes(S.tema)) &&
+        (!p || (i.ano && i.ano >= p[0] && i.ano <= p[1])) &&
+        t.every(w => N([i.titulo, i.autor, i.local, i.acervo, i.data, i.tipo, i.cota, i.desc, i.traducao, i.editor, i.subtipo, i.idioma, ...i.temas].join(" ")).includes(w)));
+    L.sort(ORD[S.ord] || ORD["data-asc"]);
+  }
+  function card(it) {
+    const id = encodeURIComponent(it.id);
+    return `<article class="card"><button class="open" data-id="${id}"><span class="th">${media(it, it.th)}<span class="tag">${it.tipo}</span></span><span class="bd"><span class="ti">${it.titulo}</span><span class="dt">${it.data}</span><span class="au">${it.autor}</span><span class="ac">${it.acervo}</span><span class="ico-tags">${tags(it.temas)}</span></span></button><div class="ca"><button data-act="cite" data-id="${id}">Citar</button><button data-act="link" data-id="${id}">Copiar link</button></div></article>`;
+  }
+  function render() {
+    filt();
+    grid.innerHTML = L.length ? L.map(card).join("") : `<p class="empty">Nenhum item encontrado. Tente outro termo ou limpe os filtros.</p>`;
+    $("#cnt").textContent = `${L.length} de ${D.length} itens`;
+    document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", S[b.dataset.k] === b.dataset.v));
+    $("#clr").hidden = !(S.q || S.tipo || S.tema || S.per);
+  }
+  function mk(el, o, k) {
+    el.innerHTML = o.map(([l, v]) => `<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="false">${l}</button>`).join("");
+  }
+
+  function toast(m) {
+    const t = $("#toast");
+    (dlg.open ? dlg : document.body).appendChild(t);
+    t.textContent = m; t.classList.add("on");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200);
+  }
+  function copy(t, m) {
+    const ok = () => toast(m);
+    const fb = () => {
+      const a = document.createElement("textarea");
+      a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { toast("Não foi possível copiar"); }
+      a.remove();
+    };
+    try { navigator.clipboard.writeText(t).then(ok, fb); } catch (e) { fb(); }
+  }
+  function citacao(it) {
+    const d = new Date();
+    const partes = [(it.autor ? it.autor.toUpperCase() + ". " : "") + it.titulo + "."];
+    if (it.escala) partes.push(it.escala + ".");
+    partes.push([it.editor, it.data].filter(Boolean).join(", ") + ".");
+    partes.push(`${it.acervo}${it.cota ? ", " + it.cota : ""}.`);
+    partes.push(`Disponível em: ${url(it)}. Acesso em: ${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}.`);
+    return partes.join(" ");
+  }
+  const row = (a, b) => b ? `<div class="row"><span>${a}</span><span>${b}</span></div>` : "";
+
+  function ap() { vi.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})`; }
+  function zs(f) { V.s = Math.min(5, Math.max(1, V.s * f)); if (V.s === 1) V.x = V.y = 0; ap(); }
+
+  function show(it) {
+    cur = it; V = { s: 1, x: 0, y: 0 }; ap();
+    vi.innerHTML = media(it, it.img);
+    vi.querySelectorAll("img").forEach(im => { im.draggable = false; });
+    const k = L.includes(it) ? L : D;
+    $("#pos").textContent = `${k.indexOf(it) + 1} de ${k.length}`;
+    const longo = it.desc.length > 300;
+    const linhas = [
+      row("Tipo de mapa", it.subtipo), row("Lugar representado", it.local), row("Escala", it.escala),
+      row("Editor", it.editor), row("Confecção", it.confeccao), row("Impressão", it.impressao),
+      row("Idioma", it.idioma), row("País ou local de origem", it.pais), row("Suporte", it.suporte),
+      row("Dimensões", it.dimensoes), row("Código", it.cota), row("Georreferenciado", it.geo ? "Sim" : ""),
+      row("Direitos", it.dir),
+      row("Registro", it.link ? `<a href="${it.link}" target="_blank" rel="noopener">Abrir no acervo</a>` : "")
+    ].join("");
+    mt.innerHTML = `<h2 id="dt">${it.titulo}</h2>${it.traducao ? `<p class="mu"><em>${it.traducao}</em></p>` : ""}<p><strong>${it.data}</strong></p><p>${it.autor}</p><p class="mu">${it.acervo}</p><div class="ico-tags">${tags(it.temas)}</div>${it.desc && !longo ? `<p class="desc">${it.desc}</p>` : ""}<details id="dd"><summary>Mais detalhes</summary>${linhas}${longo ? `<p class="desc">${it.desc}</p>` : ""}</details><div class="acts"><button data-a="cite">Citar (ABNT)</button><button data-a="link">Copiar link</button>${it.geo ? `<button data-a="wm">Ver no WebMap</button>` : ""}</div><p id="ct" class="ct" hidden></p>`;
+    $("#dd").open = matchMedia("(min-width:900px)").matches;
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("ico-lock"); }
+  }
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1)), it = D.find(i => i.id === id);
+    if (it) show(it); else if (dlg.open) dlg.close();
+  }
+  function back() {
+    if (viaClick) { viaClick = false; history.back(); }
+    else { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} dlg.close(); }
+  }
+  function go(d) {
+    const k = L.includes(cur) ? L : D;
+    location.replace("#" + encodeURIComponent(k[(k.indexOf(cur) + d + k.length) % k.length].id));
+  }
+
+  function bind() {
+    $("#fp").addEventListener("click", e => {
+      const b = e.target.closest(".chip");
+      if (b) { S[b.dataset.k] = S[b.dataset.k] === b.dataset.v ? "" : b.dataset.v; render(); }
     });
-    
-    // Função para filtrar imagens
-    function filtrarImagens(filtro) {
-        const imagens = document.querySelectorAll('.galeria-item');
-        
-        imagens.forEach(imagem => {
-            if (filtro === 'todos' || imagem.getAttribute('data-periodo') === filtro) {
-                imagem.style.display = 'block';
-            } else {
-                imagem.style.display = 'none';
-            }
-        });
-    }
-    
-    // Função para adicionar eventos de clique às imagens
-    function adicionarEventosClique() {
-        const galeriaItens = document.querySelectorAll('.galeria-item img');
-        
-        galeriaItens.forEach(img => {
-            img.addEventListener('click', function() {
-                const legenda = this.getAttribute('data-legenda');
-                const fullImageSrc = this.getAttribute('data-full');
-                
-                // Mostrar indicador de carregamento no modal
-                modalImg.src = '';
-                modalLegenda.innerHTML = '<div class="loading-indicator">Carregando imagem completa...</div>';
-                
-                // Exibir o modal com animação
-                modal.style.display = 'block';
-                setTimeout(() => {
-                    modal.style.opacity = 1;
-                    modal.style.transition = 'opacity 0.3s ease';
-                }, 50);
-                
-                // Carregar a imagem completa
-                const fullImage = new Image();
-                fullImage.onload = function() {
-                    // Atualizar o conteúdo do modal com a imagem completa
-                    modalImg.src = fullImageSrc;
-                    modalTitulo.textContent = img.alt;
-                    modalLegenda.innerHTML = legenda;
-                };
-                fullImage.onerror = function() {
-                    modalLegenda.innerHTML = `${legenda}<p class="erro">Erro ao carregar a imagem completa.</p>`;
-                    modalImg.src = img.src; // Usa a miniatura como fallback
-                };
-                fullImage.src = fullImageSrc;
-            });
-        });
-    }
-    
-    // Fechar modal ao clicar no botão de fechar
-    fecharModal.addEventListener('click', function() {
-        modal.style.opacity = 0;
-        setTimeout(() => {
-            modal.style.display = 'none';
-        }, 300);
+    $("#q").addEventListener("input", e => { S.q = e.target.value; render(); });
+    const ord = $("#ord");
+    if (ord) ord.addEventListener("change", e => { S.ord = e.target.value; render(); });
+    $("#clr").onclick = () => { S.q = S.tipo = S.tema = S.per = ""; $("#q").value = ""; render(); };
+    $("#fb").onclick = () => $("#fb").setAttribute("aria-expanded", $("#fp").classList.toggle("open"));
+
+    grid.addEventListener("click", e => {
+      const o = e.target.closest(".open"), a = e.target.closest("[data-act]");
+      if (o) { viaClick = true; location.hash = o.dataset.id; }
+      else if (a) {
+        const it = D.find(i => i.id === decodeURIComponent(a.dataset.id));
+        a.dataset.act === "cite" ? copy(citacao(it), "Citação copiada") : copy(url(it), "Link copiado");
+      }
     });
-    
-    // Função para adicionar novas imagens (para uso futuro)
-    function adicionarNovaImagem(imagemData) {
-        // Esta função poderia ser usada para adicionar novas imagens dinamicamente
-        // sem precisar recarregar a página
-        adicionarImagemNaGaleria(imagemData);
-        adicionarEventosClique();
-    }
-});
+    mt.addEventListener("click", e => {
+      const b = e.target.closest("[data-a]"); if (!b || !cur) return;
+      if (b.dataset.a === "cite") { const c = $("#ct"); c.textContent = citacao(cur); c.hidden = false; copy(c.textContent, "Citação copiada"); }
+      else if (b.dataset.a === "link") copy(url(cur), "Link copiado");
+      else toast("Em breve: abre a camada deste mapa no WebMap");
+    });
+
+    addEventListener("hashchange", route);
+    dlg.addEventListener("close", () => document.documentElement.classList.remove("ico-lock"));
+    dlg.addEventListener("cancel", e => { e.preventDefault(); back(); });
+    $("#bk").onclick = back; $("#pv").onclick = () => go(-1); $("#nx").onclick = () => go(1);
+
+    $("#zi").onclick = () => zs(1.5); $("#zo").onclick = () => zs(1 / 1.5);
+    $("#zr").onclick = () => { V = { s: 1, x: 0, y: 0 }; ap(); };
+    const ps = new Map(); let d0 = 1, s0 = 1;
+    const dist = () => { const [a, b] = [...ps.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
+    vw.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; vw.style.cursor = "grabbing"; vw.setPointerCapture(e.pointerId); ps.set(e.pointerId, [e.clientX, e.clientY]); if (ps.size === 2) { d0 = dist(); s0 = V.s; } });
+    vw.addEventListener("pointermove", e => {
+      const p = ps.get(e.pointerId); if (!p) return;
+      if (ps.size === 2) { ps.set(e.pointerId, [e.clientX, e.clientY]); V.s = Math.min(5, Math.max(1, s0 * dist() / d0)); }
+      else { if (V.s > 1) { V.x += e.clientX - p[0]; V.y += e.clientY - p[1]; } ps.set(e.pointerId, [e.clientX, e.clientY]); }
+      ap();
+    });
+    ["pointerup", "pointercancel"].forEach(n => vw.addEventListener(n, e => { ps.delete(e.pointerId); vw.style.cursor = ""; }));
+    vw.addEventListener("dragstart", e => e.preventDefault());
+    vw.addEventListener("wheel", e => { e.preventDefault(); zs(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+  }
+
+  function init(j) {
+    D = (j.itens || j.imagens || []).map(norm);
+    const tipos = [...new Set(D.map(i => i.tipo))], temas = [...new Set(D.flatMap(i => i.temas))].sort();
+    mk($("#c-tipo"), tipos.map(t => [t, t]), "tipo");
+    mk($("#c-tema"), temas.map(t => [t, t]), "tema");
+    mk($("#c-per"), P.filter(([l, v]) => { const [a, b] = v.split("-").map(Number); return D.some(i => i.ano && i.ano >= a && i.ano <= b); }), "per");
+    bind(); render(); route();
+  }
+
+  function falha(err) {
+    console.error("Erro ao carregar o catálogo:", err);
+    $("#cnt").textContent = "";
+    grid.innerHTML = `<p class="empty">Não foi possível carregar o acervo. Tente novamente mais tarde.<br><small>Detalhe técnico: ${err.message}</small></p>`;
+  }
+
+  // Prioridade: data/catalogo.js (window.CATALOGO, funciona sem servidor); senão, data/catalogo.json
+  try {
+    if (window.CATALOGO) init(window.CATALOGO);
+    else fetch(DATA).then(r => { if (!r.ok) throw new Error("arquivo " + DATA + " não encontrado (erro " + r.status + ")"); return r.json(); }).then(init).catch(falha);
+  } catch (err) { falha(err); }
+})();

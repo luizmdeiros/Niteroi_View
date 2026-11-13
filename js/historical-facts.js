@@ -107,7 +107,7 @@ class HistoricalFactsManager {
       });
       
       // Inserir antes do container de fatos
-      this.factsPanel.insertBefore(filtersContainer, this.factsContainer);
+      this.factsContainer.parentNode.insertBefore(filtersContainer, this.factsContainer);
     }
   }
   

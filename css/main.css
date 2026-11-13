@@ -14,6 +14,7 @@
 @import url('components/timeline.css');
 @import url('components/zoom.css');
 @import url('components/layers_panel.css');
+@import url('components/context_card.css');
 
 /* Pages */
 @import url('pages/index.css');

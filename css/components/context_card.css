@@ -1,0 +1,122 @@
+/* Context-card recolhível (WebMap)
+ *
+ * Carregado DEPOIS do main.css (ver <link> no WebMap.html). Não mexe na posição
+ * nem na aparência do card aberto: só adiciona o botão no topo e o estado
+ * "recolhido", em que o card inteiro vira um botão circular com o "i",
+ * ancorado no mesmo canto em que o card aberto fica.
+ */
+
+/* Botão — estado expandido: cabeçalho discreto dentro do card */
+#context-card-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 6px 0;
+  padding: 2px 0 6px 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #ecdfd2;
+  border-radius: 0;
+  font-family: var(--font-family-secondary, Arial, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: #6b3a2c;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+
+/* O hover só vale para mouse: em telas de toque (e na emulação mobile do
+   DevTools) o :hover "gruda" depois do toque e deixaria as cores invertidas */
+@media (hover: hover) and (pointer: fine) {
+  #context-card-toggle:hover {
+    color: #8a3d28;
+  }
+}
+
+#context-card-toggle:focus {
+  outline: none;
+}
+
+#context-card-toggle:focus-visible {
+  outline: 2px solid #d8a583;
+  outline-offset: 2px;
+}
+
+.context-toggle-icon,
+.context-toggle-chevron {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.context-toggle-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+/* Seta para cima: indica que o clique recolhe o card */
+.context-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+/* Estado recolhido: o card some e só o círculo com o "i" permanece */
+#context-card.collapsed {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#context-card.collapsed > :not(#context-card-toggle),
+#context-card.collapsed .context-toggle-label,
+#context-card.collapsed .context-toggle-chevron {
+  display: none;
+}
+
+#context-card.collapsed #context-card-toggle {
+  justify-content: center;
+  gap: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  background: #f0e6da;
+  border: 1px solid #e0d2c0;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#context-card.collapsed .context-toggle-icon {
+  width: 22px;
+  height: 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #context-card.collapsed #context-card-toggle:hover {
+    background: #8a3d28;
+    border-color: #8a3d28;
+    color: #f5ece6;
+  }
+}
+
+#context-card.collapsed #context-card-toggle:active {
+  background: #6b3a2c;
+  border-color: #6b3a2c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #context-card-toggle {
+    transition: none;
+  }
+}

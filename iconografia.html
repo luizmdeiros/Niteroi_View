@@ -3,22 +3,19 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Iconografia - Geo-História Niterói</title>
     <link href="css/main.css" rel="stylesheet" type="text/css">
     <link href="css/pages/iconografia.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-<!-- Main Container -->
-<div class="container"> 
-  <!-- Navigation -->
+<div class="container">
   <header> <a href="index.html">
     <div>
       <h4 class="logo">
         Geo-História Niterói
       </h4>
     </div>
-    
     </a>
     <nav>
       <div class="hamburger">
@@ -35,46 +32,46 @@
       </ul>
     </nav>
   </header>
-  
-  <!-- Apresentação da Iconografia -->
-  <section class="apresentacao" id="apresentacao">
-    <h2>Iconografia Histórica de Niterói</h2>
-    <p>
-      A seção de Iconografia do <strong>Geo-História Niterói</strong> apresenta um acervo de imagens históricas que documentam a evolução urbana e paisagística da cidade ao longo dos séculos. Estas representações visuais complementam o mapa interativo, oferecendo uma perspectiva única sobre as transformações do espaço urbano niteroiense.
-    </p>
-    <blockquote>
-      "As imagens são testemunhas silenciosas da história, revelando aspectos da vida urbana que os documentos escritos nem sempre capturam."
-      <span>— Ulpiano Bezerra de Meneses</span>
-    </blockquote>
-  </section>
 
-  <!-- Galeria de Imagens -->
-  <section class="galeria-section">
-    <div class="filtros-container">
-      <button class="filtro-btn ativo" data-filtro="todos">Todos os Períodos</button>
-      <button class="filtro-btn" data-filtro="seculo-xix">Século XIX</button>
-      <button class="filtro-btn" data-filtro="1900-1950">1900-1950</button>
-      <button class="filtro-btn" data-filtro="1951-2000">1951-2000</button>
-      <button class="filtro-btn" data-filtro="2001-atual">2001-atual</button>
+  <section class="ico" id="acervo">
+    <div class="ico-bar">
+      <input id="q" type="search" placeholder="Buscar por nome, período ou tema" aria-label="Buscar no acervo">
+      <button id="fb" class="ico-fbtn" aria-expanded="false">Filtros</button>
     </div>
-    
-    <div class="galeria-container">
-      <!-- Os itens da galeria serão carregados dinamicamente via JavaScript -->
-      <div class="carregando">
-        <p>Carregando imagens...</p>
+    <div class="ico-lay">
+      <aside class="ico-fp" id="fp">
+        <fieldset><legend>Tipo</legend><div class="ico-chips" id="c-tipo"></div></fieldset>
+        <fieldset><legend>Tema</legend><div class="ico-chips" id="c-tema"></div></fieldset>
+        <fieldset><legend>Período</legend><div class="ico-chips" id="c-per"></div></fieldset>
+        <button id="clr" hidden>Limpar filtros</button>
+      </aside>
+      <div>
+        <div class="ico-sort">
+          <p class="ico-cnt" id="cnt" aria-live="polite">Carregando acervo...</p>
+          <label>Ordenar por
+            <select id="ord">
+              <option value="data-asc">Data: mais antigos primeiro</option>
+              <option value="data-desc">Data: mais recentes primeiro</option>
+              <option value="az">Título: A–Z</option>
+              <option value="za">Título: Z–A</option>
+            </select>
+          </label>
+        </div>
+        <div class="ico-grid" id="grid"></div>
       </div>
     </div>
   </section>
-  
-  <!-- Modal para visualização ampliada -->
-  <div id="imagem-modal" class="modal-iconografia">
-    <span class="fechar-modal">&times;</span>
-    <img id="modal-img" src="" alt="Imagem Ampliada">
-    <h3 id="modal-titulo"></h3>
-    <div id="modal-legenda" class="modal-legenda"></div>
-  </div>
 
-  <!-- Footer Section -->
+  <dialog id="dlg" class="ico-dlg" aria-labelledby="dt">
+    <div class="dh"><button id="bk">Voltar</button><span class="sp" id="pos"></span><button id="pv" aria-label="Item anterior">‹</button><button id="nx" aria-label="Próximo item">›</button></div>
+    <div class="dbody">
+      <div class="vp"><div id="vw"><div id="vi"></div></div>
+        <div class="zc"><button id="zi" aria-label="Aumentar zoom">+</button><button id="zo" aria-label="Diminuir zoom">−</button><button id="zr" aria-label="Redefinir zoom">1:1</button></div></div>
+      <div id="mt"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+
   <section class="footer_banner" id="contact">
     <h2 class="hidden">Footer Banner Section </h2>
     <p class="hero_header">APOIO</p>
@@ -89,35 +86,26 @@
     </div>
 
   </section>
-  <!-- Copyrights Section -->
   <div class="copyright">&copy; Copyright 2025. UFF - Todos os direitos reservados.<br>
   </div>
 </div>
-<!-- Main Container Ends -->
+<script src="data/catalogo.js"></script>
 <script src="js/iconografia.js"></script>
 <script>
-  // Hamburger menu toggle - improved implementation
   document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('header nav ul');
-    
     if (hamburger && navMenu) {
       hamburger.addEventListener('click', function() {
-        console.log('Hamburger clicked');
         this.classList.toggle('open');
         navMenu.classList.toggle('show');
       });
-      
-      // Close menu when clicking on a link
-      const navLinks = document.querySelectorAll('nav ul li a');
-      navLinks.forEach(link => {
+      document.querySelectorAll('nav ul li a').forEach(link => {
         link.addEventListener('click', function() {
           hamburger.classList.remove('open');
           navMenu.classList.remove('show');
         });
       });
-    } else {
-      console.error('Hamburger menu elements not found');
     }
   });
 </script>

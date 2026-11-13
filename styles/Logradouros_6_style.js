@@ -7,6 +7,8 @@ var placement = 'point';
 // apareçam juntas formando uma "maçaroca" ilegível.
 function zoomMinimoParaTipo(tipo) {
     switch (tipo) {
+        case 'Ponte':
+            return 11;
         case 'Estrada':
             return 11;
         case 'Tunel':
@@ -15,8 +17,12 @@ function zoomMinimoParaTipo(tipo) {
             return 11; // sempre visível, mesmo no zoom mínimo do mapa
         case 'Rua':
             return 13;
+        case 'Rodovia':
+            return 11;
+        case 'Caminho':
+            return 11;
         case 'Alameda':
-            return 14;
+            return 11;
         case 'Travessa':
             return 15;
         case 'Beco':
@@ -78,6 +84,8 @@ var style_Logradouros_6 = function(feature, resolution) {
 function fatorHierarquiaViaria(feature) {
     var tipo = feature.get('tipo') || feature.get('tipo_logra') || '';
     switch (tipo) {
+        case 'Ponte':
+            return 1.5;
         case 'Avenida':
             return 1.35;
         case 'Rua':

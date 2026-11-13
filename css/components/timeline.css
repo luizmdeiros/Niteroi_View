@@ -545,4 +545,146 @@ input[type=range]:focus {
   font-style: italic;
 }
 
+.facts-subtabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 15px 0;
+  border-bottom: 1px solid #ecdfd2;
+  background-color: rgba(255, 255, 255, 0.9);
+}
 
+.facts-subtab {
+  font-family: var(--font-family-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  color: #a89686;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.facts-subtab:hover { color: #8a3d28; }
+
+.facts-subtab.active {
+  color: #8a3d28;
+  font-weight: 700;
+  border-bottom-color: #8a3d28;
+}
+
+.facts-subtab-content { display: none; }
+.facts-subtab-content.active { display: block; }
+
+/* Card de contexto do ano (população + prefeito), canto superior direito do mapa */
+#context-card {
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  z-index: 1000;
+  width: 200px;
+  background: #faf5ee;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  padding: 12px 14px;
+  font-family: var(--font-family-secondary);
+}
+
+#context-card-year {
+  font-size: 11px;
+  color: #a89686;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+.context-card-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.context-card-row:last-child { margin-bottom: 0; }
+
+.context-icon {
+  width: 18px;
+  height: 18px;
+  fill: #8a3d28;
+  flex-shrink: 0;
+}
+
+.context-value { font-size: 14px; font-weight: 500; color: #4a4238; }
+.context-sub { font-size: 11px; color: #a89686; }
+
+@media (max-width: 600px) {
+  #context-card { width: 160px; padding: 10px 12px; }
+  .context-value { font-size: 13px; }
+}
+
+/* Ficha do prefeito, dentro da sub-aba "Prefeitos" */
+.prefeito-card {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #ecdfd2;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 15px;
+}
+
+.prefeito-foto {
+  width: 64px;
+  height: 80px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.prefeito-foto-placeholder {
+  background: #e8dcc8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prefeito-foto-placeholder svg { width: 28px; height: 28px; fill: #b3a089; }
+
+.prefeito-info { flex: 1; min-width: 0; }
+
+.prefeito-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.prefeito-nome { font-size: 15px; font-weight: 500; color: #4a4238; }
+
+.prefeito-regime {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7a8c5a;
+  background: #eaf0df;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.prefeito-mandato { font-size: 12px; color: #a89686; margin-bottom: 10px; }
+
+.prefeito-tabela { width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px; }
+.prefeito-tabela td { padding: 3px 0; color: #4a4238; }
+.prefeito-tabela td:first-child { color: #a89686; width: 40%; }
+
+.prefeito-bio { font-size: 12px; color: #5c5346; line-height: 1.5; margin-bottom: 4px; }
+.prefeito-bio-toggle { font-size: 12px; font-weight: 600; color: #8a3d28; cursor: pointer; }
+
+.prefeito-fonte {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f0e9df;
+  font-size: 11px;
+  color: #a89686;
+  line-height: 1.5;
+}
