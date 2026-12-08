@@ -54,18 +54,3 @@
     margin: var(--spacing-sm);
   }
 }
-
-/* Container responsive behavior */
-@media (max-width: 1200px) {
-  .container {
-    padding-left: var(--spacing-md);
-    padding-right: var(--spacing-md);
-  }
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding-left: var(--spacing-sm);
-    padding-right: var(--spacing-sm);
-  }
-}

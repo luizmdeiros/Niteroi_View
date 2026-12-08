@@ -3,29 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <title>Geo-História Niterói</title>
+  <script>
+  (function() {
+    var saved = localStorage.getItem('ghn-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
   <link href="css/main.css" rel="stylesheet" type="text/css">
-  <link href="css/components/context-card-toggle.css" rel="stylesheet" type="text/css">
-
-
+  <link href="css/pages/webmap.css" rel="stylesheet" type="text/css">
+  <link href="css/components/context_card.css" rel="stylesheet" type="text/css">
 </head>
 
 <body>
   <script>
-    // Hamburger menu toggle - improved implementation
+    // Hamburger menu toggle
     document.addEventListener('DOMContentLoaded', function() {
       const hamburger = document.querySelector('.hamburger');
       const navMenu = document.querySelector('header nav ul');
-      
+
       if (hamburger && navMenu) {
         hamburger.addEventListener('click', function() {
-          console.log('Hamburger clicked');
           this.classList.toggle('open');
           navMenu.classList.toggle('show');
         });
-        
-        // Close menu when clicking on a link
+
         const navLinks = document.querySelectorAll('nav ul li a');
         navLinks.forEach(link => {
           link.addEventListener('click', function() {
@@ -33,132 +38,127 @@
             navMenu.classList.remove('show');
           });
         });
-      } else {
-        console.error('Hamburger menu elements not found');
       }
     });
   </script>
+
   <!-- Main Container -->
-<div class="container">
-  <!-- Navigation -->
-  <header>
-    <a href="index.html">
-      <div>
-        <h4 class="logo">
-          Geo-História Niterói
-        </h4>
-      </div>
-    </a>
-    <nav>
-      <div class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <ul>
-        <li><a href="index.html">INICIO</a></li>
-        <li><a href="iconografia.html">ICONOGRAFIA</a></li>
-        <li><a href="referencias.html">REFERÊNCIAS</a></li>
-        <li><a href="sobre.html">SOBRE</a></li>
-        <li><a href="contato.html">CONTATO</a></li>
-      </ul>
-    </nav>
-  </header>
+  <div class="container">
+    <!-- Navigation -->
+    <header>
+      <a href="index.html">
+        <div>
+          <h4 class="logo">
+            Geo-História Niterói
+          </h4>
+        </div>
+      </a>
+      <nav>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+        </button>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul>
+          <li><a href="index.html">INICIO</a></li>
+          <li><a href="iconografia.html">ICONOGRAFIA</a></li>
+          <li><a href="referencias.html">REFERÊNCIAS</a></li>
+          <li><a href="sobre.html">SOBRE</a></li>
+          <li><a href="contato.html">CONTATO</a></li>
+        </ul>
+      </nav>
+    </header>
+
     <!-- Hero Section -->
-  <div id="map">
-    <!-- Card de contexto do ano: população e prefeito, atualiza com a timeline.
-         Começa recolhido (só o botão aparece); o clique no botão expande/recolhe. -->
-    <div id="context-card" class="collapsed">
-      <button type="button" id="context-card-toggle" aria-expanded="false"
-              aria-label="Contexto do ano: população e prefeito"
-              title="Mostrar população e prefeito do ano selecionado">
-        <svg class="context-toggle-icon" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg>
-        <span class="context-toggle-label">Contexto</span>
-        <svg class="context-toggle-chevron" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
-      </button>
-      <div id="context-card-year"></div>
-      <div class="context-card-row">
-        <svg class="context-icon" viewBox="0 0 24 24"><path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"></path></svg>
-        <div>
-          <div id="context-populacao-valor" class="context-value">—</div>
-          <div id="context-populacao-fonte" class="context-sub"></div>
+    <div id="map">
+      <!-- Card de contexto do ano: população e prefeito, atualiza com a timeline -->
+      <div id="context-card" class="collapsed">
+        <button type="button" id="context-card-toggle" aria-expanded="false"
+                aria-label="Contexto do ano: população e prefeito"
+                title="Mostrar população e prefeito do ano selecionado">
+          <svg class="context-toggle-icon" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg>
+          <span class="context-toggle-label">Contexto</span>
+          <svg class="context-toggle-chevron" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
+        </button>
+        <div id="context-card-year"></div>
+        <div class="context-card-row">
+          <svg class="context-icon" viewBox="0 0 24 24"><path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"></path></svg>
+          <div>
+            <div id="context-populacao-valor" class="context-value">—</div>
+            <div id="context-populacao-fonte" class="context-sub"></div>
+          </div>
+        </div>
+        <div class="context-card-row">
+          <svg class="context-icon" viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"></path></svg>
+          <div>
+            <div id="context-prefeito-valor" class="context-value">—</div>
+            <div id="context-prefeito-fonte" class="context-sub"></div>
+          </div>
         </div>
       </div>
-      <div class="context-card-row">
-        <svg class="context-icon" viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"></path></svg>
-        <div>
-          <div id="context-prefeito-valor" class="context-value">—</div>
-          <div id="context-prefeito-fonte" class="context-sub"></div>
+    </div>
+
+    <div id="timeline-container">
+      <div id="timeline-flex-row">
+        <div id="timeline-slider-col">
+          <input type="range" id="timeline" min="1820" max="2025" step="1" value="2025">
+          <div id="year-badge" class="year-badge"></div>
+          <div id="timeline-ticks"></div>
+        </div>
+      </div>
+
+      <div id="timeline-controls">
+        <div id="timeline-facts-toggle">
+          <button id="facts-button">
+            <span>Fatos</span>
+            <svg class="facts-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
+          </button>
+        </div>
+
+        <div id="timeline-layers-toggle">
+          <button id="layers-button">
+            <span>Camadas</span>
+            <svg class="layers-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
+          </button>
+        </div>
+
+        <div id="satellite-toggle">
+          <button id="satellite-button">
+            <span>Satélite</span>
+            <svg class="satellite-icon" viewBox="0 0 24 24"><path d="M5,18L8.5,13.5L11,16.5L14.5,12L19,18M17,7A3,3 0 0,1 20,10A3,3 0 0,1 17,13A3,3 0 0,1 14,10A3,3 0 0,1 17,7M17,9A1,1 0 0,0 16,10A1,1 0 0,0 17,11A1,1 0 0,0 18,10A1,1 0 0,0 17,9Z"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel expansível de camadas -->
+      <div id="timeline-layers-panel">
+        <div id="layers-list-container"></div>
+      </div>
+
+      <!-- Painel expansível de fatos históricos, com sub-abas Fatos/Prefeitos -->
+      <div id="timeline-facts-panel">
+        <div class="facts-subtabs">
+          <button type="button" class="facts-subtab active" data-subtab="fatos">Fatos</button>
+          <button type="button" class="facts-subtab" data-subtab="prefeitos">Prefeitos</button>
+        </div>
+
+        <div id="facts-subtab-fatos" class="facts-subtab-content active">
+          <div id="facts-container"></div>
+        </div>
+
+        <div id="facts-subtab-prefeitos" class="facts-subtab-content">
+          <div id="prefeito-detail-container"></div>
         </div>
       </div>
     </div>
   </div>
-  <div id="timeline-container">
-    <div id="timeline-flex-row">
-      <div id="timeline-slider-col">
-        <input type="range" id="timeline" min="1820" max="2020" step="1" value="2020">
-         <div id="year-badge" class="year-badge"></div>
-        <div id="timeline-ticks"></div>
-      </div>
-    </div>
-    
-    <div id="timeline-controls">
-  <div id="timeline-facts-toggle">
-    <button id="facts-button">
-      <span>Fatos</span>
-      <svg class="facts-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
-    </button>
-  </div>
 
-  <div id="timeline-layers-toggle">
-    <button id="layers-button">
-      <span>Camadas</span>
-      <svg class="layers-icon" viewBox="0 0 24 24"><path d="M7,10L12,15L17,10H7Z"></path></svg>
-    </button>
-  </div>
-
-  <div id="satellite-toggle">
-    <button id="satellite-button">
-      <span>Satélite</span>
-      <svg class="satellite-icon" viewBox="0 0 24 24"><path d="M5,18L8.5,13.5L11,16.5L14.5,12L19,18M17,7A3,3 0 0,1 20,10A3,3 0 0,1 17,13A3,3 0 0,1 14,10A3,3 0 0,1 17,7M17,9A1,1 0 0,0 16,10A1,1 0 0,0 17,11A1,1 0 0,0 18,10A1,1 0 0,0 17,9Z"></path></svg>
-    </button>
-  </div>
-</div>
-
-<!-- Painel expansível de camadas, mesmo padrão do painel de fatos históricos -->
-<div id="timeline-layers-panel">
-  <div id="layers-list-container">
-    <!-- itens de camada inseridos via JS pelo LayerManager -->
-  </div>
-</div>
-    
-    <!-- Painel expansível de fatos históricos, agora com sub-abas Fatos/Prefeitos -->
-    <div id="timeline-facts-panel">
-      <div class="facts-subtabs">
-        <button type="button" class="facts-subtab active" data-subtab="fatos">Fatos</button>
-        <button type="button" class="facts-subtab" data-subtab="prefeitos">Prefeitos</button>
-      </div>
-
-      <div id="facts-subtab-fatos" class="facts-subtab-content active">
-        <div id="facts-container">
-          <!-- Os cards de fatos serão inseridos aqui dinamicamente -->
-        </div>
-      </div>
-
-      <div id="facts-subtab-prefeitos" class="facts-subtab-content">
-        <div id="prefeito-detail-container">
-          <!-- A ficha do prefeito ativo é inserida aqui pelo PrefeitosManager -->
-        </div>
-      </div>
-    </div>
-  </div>
-  <script src="js/canvas-optimization.js"></script>
+  <!-- GPU acelerada: removido js/canvas-optimization.js (willReadFrequently) -->
   <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
-  <!-- Adicionar ol-layerswitcher para gerenciar camadas -->
-  <script src="https://unpkg.com/ol-layerswitcher@4.1.1/dist/ol-layerswitcher.js"></script>
-  <!-- Google Maps API para camada de satélite -->
-  <script src="https://maps.googleapis.com/maps/api/js?key=" async defer></script>
-  <!-- Script de busca -->
   <script src="js/search.js"></script>
   <script src="data/Agua_Niteroi_0.js"></script>
   <script src="data/Terreno_Niteroi_1.js"></script>
@@ -171,80 +171,80 @@
   <script src="styles/Terreno_Niteroi_1_style.js"></script>
   <script src="styles/Lagunas_2_style.js"></script>
   <script src="styles/Area_Urbana_4_style.js"></script>
-  <script src="styles/Logradouros_6_style_Margin.js"></script>
   <script src="styles/Logradouros_6_style.js"></script>
   <script src="styles/EdifciosHistricos_7_style.js"></script>
   <script src="styles/Limite_de_bairros_4_style.js"></script>
+  <script src="data/catalogo.js"></script>
   <script src="js/popups.js"></script>
   <script src="js/historical-facts.js"></script>
   <script src="js/prefeitos.js"></script>
   <script src="js/layers.js"></script>
+  <script src="js/theme.js"></script>
+
   <script>
     // Função para gerar ticks de anos responsivos
-function renderTimelineTicks() {
-  const ticksDiv = document.getElementById('timeline-ticks');
-  const slider = document.getElementById('timeline');
-  const min = 1820;
-  const max = parseInt(slider.max);
-  const step = parseInt(slider.step);
-  const sliderWidth = slider.offsetWidth;
-  const thumbWidth = 18; // mesmo valor usado em updateBadgePosition
+    function renderTimelineTicks() {
+      const ticksDiv = document.getElementById('timeline-ticks');
+      const slider = document.getElementById('timeline');
+      const min = 1820;
+      const max = parseInt(slider.max);
+      const step = parseInt(slider.step);
+      const sliderWidth = slider.offsetWidth;
+      const thumbWidth = 18;
 
-  let nTicks = Math.floor(sliderWidth / 60);
-  if (window.innerWidth < 600) nTicks = Math.floor(sliderWidth / 44);
-  nTicks = Math.max(4, Math.min(nTicks, Math.floor((max-min)/step)+1));
+      let nTicks = Math.floor(sliderWidth / 60);
+      if (window.innerWidth < 600) nTicks = Math.floor(sliderWidth / 44);
+      nTicks = Math.max(4, Math.min(nTicks, Math.floor((max - min) / step) + 1));
 
-  let ticks = [];
-  let range = max - min;
-  let interval = Math.round(range / (nTicks-1) / step) * step;
-  if (interval < step) interval = step;
-  for (let year = min; year <= max; year += interval) {
-    ticks.push(year);
-  }
-  if (ticks[ticks.length-1] !== max) ticks[ticks.length-1] = max;
+      let ticks = [];
+      let range = max - min;
+      let interval = Math.round(range / (nTicks - 1) / step) * step;
+      if (interval < step) interval = step;
+      for (let year = min; year <= max; year += interval) {
+        ticks.push(year);
+      }
+      if (ticks[ticks.length - 1] !== max) ticks[ticks.length - 1] = max;
 
-  ticksDiv.innerHTML = '';
-  ticks.forEach(year => {
-    const percent = (year - min) / (max - min);
-    const offset = percent * (sliderWidth - thumbWidth) + thumbWidth / 2;
+      ticksDiv.innerHTML = '';
+      ticks.forEach(year => {
+        const percent = (year - min) / (max - min);
+        const offset = percent * (sliderWidth - thumbWidth) + thumbWidth / 2;
 
-    const span = document.createElement('span');
-    span.textContent = year;
-    span.style.left = offset + 'px';
-    ticksDiv.appendChild(span);
-  });
-}
+        const span = document.createElement('span');
+        span.textContent = year;
+        span.style.left = offset + 'px';
+        ticksDiv.appendChild(span);
+      });
+    }
 
     const slider = document.getElementById('timeline');
     const badge = document.getElementById('year-badge');
 
-  function updateBadgePosition() {
-    const min = Number(slider.min);
-    const max = Number(slider.max);
-    const value = Number(slider.value);
-    const percent = (value - min) / (max - min);
+    function updateBadgePosition() {
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const value = Number(slider.value);
+      const percent = (value - min) / (max - min);
 
-    // largura do thumb precisa bater com o CSS do seu slider (ex: 18px)
-    const thumbWidth = 18;
-    const sliderWidth = slider.offsetWidth;
-    const offset = percent * (sliderWidth - thumbWidth) + thumbWidth / 2;
+      const thumbWidth = 18;
+      const sliderWidth = slider.offsetWidth;
+      const offset = percent * (sliderWidth - thumbWidth) + thumbWidth / 2;
 
-    badge.style.left = offset + 'px';
-    badge.textContent = value;
-}
+      badge.style.left = offset + 'px';
+      badge.textContent = value;
+    }
 
-slider.addEventListener('input', updateBadgePosition);
-window.addEventListener('resize', updateBadgePosition); // reposiciona se a tela mudar de tamanho
-updateBadgePosition(); // roda uma vez ao carregar
+    slider.addEventListener('input', updateBadgePosition);
+    window.addEventListener('resize', updateBadgePosition);
+    updateBadgePosition();
 
     window.addEventListener('resize', renderTimelineTicks);
     setTimeout(renderTimelineTicks, 200);
-    // Atualizar ticks ao carregar e ao mudar tamanho
     document.addEventListener('DOMContentLoaded', renderTimelineTicks);
+
     // --- CACHE DE FILTRAGEM TEMPORAL DOS LOGRADOUROS ---
     const logradourosCache = {};
 
-    // Função para filtrar ruas pelo ano, com cache
     function filtrarRuasPorAno(geojson, ano) {
       if (logradourosCache[ano]) {
         return logradourosCache[ano];
@@ -252,8 +252,8 @@ updateBadgePosition(); // roda uma vez ao carregar
       const resultado = {
         type: 'FeatureCollection',
         features: geojson.features.filter(f => {
-          const abertura = f.properties.data_abert ? parseInt(f.properties.data_abert.substring(0,4)) : 0;
-          const fechamento = f.properties.data_fecha ? parseInt(f.properties.data_fecha.substring(0,4)) : null;
+          const abertura = f.properties.data_abert ? parseInt(f.properties.data_abert.substring(0, 4)) : 0;
+          const fechamento = f.properties.data_fecha ? parseInt(f.properties.data_fecha.substring(0, 4)) : null;
           return abertura <= ano && (!fechamento || fechamento >= ano);
         })
       };
@@ -261,48 +261,53 @@ updateBadgePosition(); // roda uma vez ao carregar
       return resultado;
     }
 
-    // Inicialização
-    let anoAtual = 2020;
+    let anoAtual = 2025;
 
-    // --- Função auxiliar para texto (adaptada do qgis2web) ---
+    // --- Função auxiliar para texto ---
     function createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth) {
       return new ol.style.Text({
         font: labelFont,
         text: labelText,
-        fill: new ol.style.Fill({color: labelFill}),
-        stroke: bufferColor && bufferWidth > 0 ? new ol.style.Stroke({color: bufferColor, width: bufferWidth}) : undefined,
+        fill: new ol.style.Fill({ color: labelFill }),
+        stroke: bufferColor && bufferWidth > 0 ? new ol.style.Stroke({ color: bufferColor, width: bufferWidth }) : undefined,
         placement: placement,
         overflow: true
       });
     }
 
-    // --- Camadas vetoriais com estilos do QGIS/qgis2web ---
-    // Água
-    const aguaSource = new ol.source.Vector({
-      features: new ol.format.GeoJSON().readFeatures(json_Agua_Niteroi_0, {featureProjection: 'EPSG:3857'})
-    });
-    const aguaLayer = new ol.layer.Vector({
-      source: aguaSource,
-      style: style_Agua_Niteroi_0,
-      title: 'Água',
-      renderMode: 'image', // Otimização: renderizar como imagem para geometrias estáticas
+    // --- Camadas de fundo fundidas em 1 único canvas (VectorImage + className compartilhado) ---
+    const configBaseRapida = {
+      className: 'ol-base-composited',
+      imageRatio: 2,
       updateWhileAnimating: false,
       updateWhileInteracting: false
+    };
+
+    // Água
+    const aguaSource = new ol.source.Vector({
+      features: new ol.format.GeoJSON().readFeatures(json_Agua_Niteroi_0, { featureProjection: 'EPSG:3857' })
+    });
+    const aguaLayer = new ol.layer.VectorImage({
+      ...configBaseRapida,
+      imageRatio: 3, 
+      source: aguaSource,
+      style: style_Agua_Niteroi_0,
+      title: 'Água'
     });
 
     // Terreno (com timeline)
-    let terrenoSource = new ol.source.Vector({});
-    const terrenoLayer = new ol.layer.Vector({
+let terrenoSource = new ol.source.Vector({});
+    const terrenoLayer = new ol.layer.VectorImage({
+      ...configBaseRapida,
+      imageRatio: 3, 
       source: terrenoSource,
       style: style_Terreno_Niteroi_1,
-      title: 'Terreno',
-      renderMode: 'image',
-      updateWhileAnimating: false,
-      updateWhileInteracting: false
+      title: 'Terreno'
     });
 
-    // Camada de relevo sombreado (imagem)
+    // Camada de relevo sombreado (imagem, também composta no mesmo canvas base)
     const relevoLayer = new ol.layer.Image({
+      className: 'ol-base-composited',
       source: new ol.source.ImageStatic({
         url: 'data/MDE_Niteroi_3.png',
         imageExtent: [-4865295.650272, -2641981.864120, -4745410.743154, -2572516.549375],
@@ -314,87 +319,80 @@ updateBadgePosition(); // roda uma vez ao carregar
 
     // Lagunas
     const lagunasSource = new ol.source.Vector({
-      features: new ol.format.GeoJSON().readFeatures(json_Lagunas_2, {featureProjection: 'EPSG:3857'})
+      features: new ol.format.GeoJSON().readFeatures(json_Lagunas_2, { featureProjection: 'EPSG:3857' })
     });
-    const lagunasLayer = new ol.layer.Vector({
+    const lagunasLayer = new ol.layer.VectorImage({
+      ...configBaseRapida,
+      imageRatio: 3,
       source: lagunasSource,
       style: style_Lagunas_2,
-      title: 'Lagunas',
-      renderMode: 'image',
-      updateWhileAnimating: false,
-      updateWhileInteracting: false
+      title: 'Lagunas'
     });
 
     // Área Urbana (com timeline)
     let areaUrbanaSource = new ol.source.Vector({});
-    const areaUrbanaLayer = new ol.layer.Vector({
+    const areaUrbanaLayer = new ol.layer.VectorImage({
+      ...configBaseRapida,
+      imageRatio: 3,
       source: areaUrbanaSource,
       style: style_Area_Urbana_4,
-      title: 'Área Urbana',
-      renderMode: 'image',
-      updateWhileAnimating: false,
-      updateWhileInteracting: false
+      title: 'Área Urbana'
     });
-    
+
+    // --- Camadas vetoriais interativas leves ---
     // Edifícios Históricos (com timeline)
     let edifSource = new ol.source.Vector({});
     const edifLayer = new ol.layer.Vector({
+      renderBuffer: 600,
+      updateWhileAnimating: false,
+      updateWhileInteracting: false,
       source: edifSource,
       style: style_EdifciosHistricos_7,
-      title: 'Edifícios Históricos',
-      renderer: 'webgl'
+      title: 'Edifícios Históricos'
     });
 
-// Uma única fonte, compartilhada pelas duas camadas
-let logradourosSource = new ol.source.Vector({});
+    // Logradouros (camada única unificada em Logradouros_6_style.js; declutter: false evita cálculo pesado no arraste)
+    let logradourosSource = new ol.source.Vector({});
+    let logradourosLayer = new ol.layer.Vector({
+      renderBuffer: 900,
+      updateWhileAnimating: false,
+      updateWhileInteracting: false,
+      source: logradourosSource,
+      style: style_Logradouros_6,
+      title: 'Logradouros (ruas)',
+      declutter: false
+    });
 
-// Camada de margem (borda), desenhada por baixo
-let logradourosMarginLayer = new ol.layer.Vector({
-  source: logradourosSource,             // <- mesma fonte da principal
-  style: style_Logradouros_6_style_Margin,
-  title: 'Margem das Ruas',
-  renderer: 'webgl',
-  declutter: true
-});
+    // Limite de Bairros
+    const limiteBairrosSource = new ol.source.Vector({
+      features: new ol.format.GeoJSON().readFeatures(
+        json_Limite_de_bairros_4,
+        { featureProjection: 'EPSG:3857' }
+      )
+    });
 
-// Camada principal (traço + label)
-let logradourosLayer = new ol.layer.Vector({
-  source: logradourosSource,             // <- mesma fonte
-  style: style_Logradouros_6,
-  title: 'Logradouros (ruas)',
-  renderer: 'webgl',
-  declutter: true
-});
-
-// Limite de Bairros
-const limiteBairrosSource = new ol.source.Vector({
-  features: new ol.format.GeoJSON().readFeatures(
-    json_Limite_de_bairros_4,
-    { featureProjection: 'EPSG:3857' }
-  )
-});
-
-const limiteBairrosLayer = new ol.layer.Vector({
-  source: limiteBairrosSource,
-  style: style_Limite_de_bairros_4,
-  title: 'Limite de Bairros',
-  renderer: 'webgl',
-  declutter: true
-});
+    const limiteBairrosLayer = new ol.layer.Vector({
+      renderBuffer: 900,
+      updateWhileAnimating: false,
+      updateWhileInteracting: false,
+      source: limiteBairrosSource,
+      style: style_Limite_de_bairros_4,
+      title: 'Limite de Bairros',
+      declutter: true
+    });
 
     let timelineUpdateTimeout;
     function atualizarCamadasTemporaisDebounced(ano) {
       clearTimeout(timelineUpdateTimeout);
       timelineUpdateTimeout = setTimeout(() => {
         atualizarCamadasTemporais(ano);
-      }, 30); // 30ms de debounce
+      }, 30);
     }
 
-    // Função para filtrar qualquer camada GeoJSON pelo ano
     function filtrarFeaturesPorAno(geojson, ano) {
       return geojson.features.filter(f => {
-        const abertura = f.properties.data_abert ? parseInt(f.properties.data_abert.substring(0,4)) : 0;
-        const fechamento = f.properties.data_fecha ? parseInt(f.properties.data_fecha.substring(0,4)) : null;
+        const abertura = f.properties.data_abert ? parseInt(f.properties.data_abert.substring(0, 4)) : 0;
+        const fechamento = f.properties.data_fecha ? parseInt(f.properties.data_fecha.substring(0, 4)) : null;
         return abertura <= ano && (!fechamento || fechamento >= ano);
       });
     }
@@ -406,9 +404,8 @@ const limiteBairrosLayer = new ol.layer.Vector({
         maxZoom: 20,
         attributions: '© Google'
       }),
-      visible: false,  // Inicialmente invisível
-      zIndex: 100,    // Acima das outras camadas
-      // Otimizações de renderização
+      visible: false,
+      zIndex: 100,
       updateWhileAnimating: false,
       updateWhileInteracting: false,
       preload: 1
@@ -423,28 +420,23 @@ const limiteBairrosLayer = new ol.layer.Vector({
         relevoLayer,
         lagunasLayer,
         areaUrbanaLayer,
-        logradourosMarginLayer, // Margem primeiro
-        logradourosLayer,       // Traço depois
+        logradourosLayer,
         edifLayer,
         limiteBairrosLayer,
-        googleSatellite  // Adicionando a camada do Google Maps
+        googleSatellite
       ],
       view: new ol.View({
         center: ol.proj.fromLonLat([-43.103, -22.903]),
         zoom: 13,
         minZoom: 11,
         maxZoom: 18,
-        // Restrição de área para Niterói e arredores
-        // Coordenadas em EPSG:3857: SW(-4834603,-2648452) NE(-4756783,-2582192)
         extent: [-4834603, -2648452, -4756783, -2582192],
         constrainOnlyCenter: false
       })
     });
 
     // ---------------------------------------------------------------
-    // MAPAS ANTIGOS (raster).
-    // Se `catalogoId` corresponder a um item em `catalogo.json`,
-    // título, autoria, escala, acervo, cota e link vêm automaticamente.
+    // MAPAS ANTIGOS (raster)
     // ---------------------------------------------------------------
     const MAPAS_ANTIGOS = [
       {
@@ -544,17 +536,17 @@ const limiteBairrosLayer = new ol.layer.Vector({
       logradourosSource.addFeatures(featsLogradouros);
       // Terreno
       const filtradoTerreno = filtrarFeaturesPorAno(json_Terreno_Niteroi_1, ano);
-      const featsTerreno = format.readFeatures({type:'FeatureCollection',features:filtradoTerreno}, { featureProjection: 'EPSG:3857' });
+      const featsTerreno = format.readFeatures({ type: 'FeatureCollection', features: filtradoTerreno }, { featureProjection: 'EPSG:3857' });
       terrenoSource.clear();
       terrenoSource.addFeatures(featsTerreno);
       // Edifícios Históricos
       const filtradoEdif = filtrarFeaturesPorAno(json_EdifciosHistricos_7, ano);
-      const featsEdif = format.readFeatures({type:'FeatureCollection',features:filtradoEdif}, { featureProjection: 'EPSG:3857' });
+      const featsEdif = format.readFeatures({ type: 'FeatureCollection', features: filtradoEdif }, { featureProjection: 'EPSG:3857' });
       edifSource.clear();
       edifSource.addFeatures(featsEdif);
       // Área Urbana
       const filtradoArea = filtrarFeaturesPorAno(json_Area_Urbana_4, ano);
-      const featsArea = format.readFeatures({type:'FeatureCollection',features:filtradoArea}, { featureProjection: 'EPSG:3857' });
+      const featsArea = format.readFeatures({ type: 'FeatureCollection', features: filtradoArea }, { featureProjection: 'EPSG:3857' });
       areaUrbanaSource.clear();
       areaUrbanaSource.addFeatures(featsArea);
     }
@@ -585,7 +577,6 @@ const limiteBairrosLayer = new ol.layer.Vector({
         terrenoLayer.setOpacity(0.6);
         lagunasLayer.setOpacity(0.6);
         areaUrbanaLayer.setOpacity(0.8);
-        logradourosMarginLayer.setOpacity(1);
         logradourosLayer.setOpacity(1);
         edifLayer.setOpacity(1);
       } else {
@@ -596,7 +587,6 @@ const limiteBairrosLayer = new ol.layer.Vector({
       }
 
       layerManager.syncOpacity('area-urbana');
-      atualizarCamadasTemporais(anoAtual);
     }
 
     // Painel de Camadas
@@ -609,7 +599,7 @@ const limiteBairrosLayer = new ol.layer.Vector({
             key: 'edificios',
             label: 'Edifícios Históricos',
             tag: 'Pontos',
-            subtitulo: 'Camada temporal · 1820–2020',
+            subtitulo: 'Camada temporal · 1820–2025',
             layer: edifLayer,
             opacity: true,
             meta: {
@@ -622,10 +612,9 @@ const limiteBairrosLayer = new ol.layer.Vector({
             key: 'logradouros',
             label: 'Logradouros (ruas)',
             tag: 'Linhas',
-            subtitulo: 'Camada temporal · 1820–2020',
+            subtitulo: 'Camada temporal · 1820–2025',
             layer: logradourosLayer,
             opacity: true,
-            onToggle: (ativo) => logradourosMarginLayer.setVisible(ativo),
             meta: {
               'Tipo': 'Vetorial (linhas)',
               'Comportamento': 'Filtrado por data de abertura e fechamento da via',
@@ -636,7 +625,7 @@ const limiteBairrosLayer = new ol.layer.Vector({
             key: 'area-urbana',
             label: 'Área Urbana',
             tag: 'Polígonos',
-            subtitulo: 'Expansão urbana · 1820–2020',
+            subtitulo: 'Expansão urbana · 1820–2025',
             layer: areaUrbanaLayer,
             opacity: true,
             meta: {
@@ -696,18 +685,22 @@ const limiteBairrosLayer = new ol.layer.Vector({
     ]);
 
     // Carrega o catalogo.json e vincula os metadados aos mapas antigos
-    fetch('catalogo.json')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && Array.isArray(data.itens)) {
-          layerManager.setCatalogo(data.itens);
-        }
-      })
-      .catch(() => {
-        // Mantém os metadados locais caso o catálogo não esteja acessível
-      });
+    if (window.CATALOGO && Array.isArray(window.CATALOGO.itens)) {
+      layerManager.setCatalogo(window.CATALOGO.itens);
+    } else {
+      fetch('data/catalogo.json')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.itens)) {
+            layerManager.setCatalogo(data.itens);
+          }
+        })
+        .catch(() => {
+          // Mantém os metadados locais caso o catálogo não esteja acessível
+        });
+    }
 
-    // Botão-atalho de satélite (fora do painel), sincronizado com o item acima
+    // Botão-atalho de satélite
     const satelliteButton = document.getElementById('satellite-button');
     satelliteButton.addEventListener('click', function() {
       alternarSatelite(!googleSatellite.getVisible());
@@ -730,9 +723,9 @@ const limiteBairrosLayer = new ol.layer.Vector({
       }
     });
   </script>
+
   <script>
     // Context-card recolhível: começa recolhido; o botão expande/recolhe.
-    // Os campos continuam sendo atualizados pela timeline mesmo com o card recolhido.
     (function () {
       const card = document.getElementById('context-card');
       const toggle = document.getElementById('context-card-toggle');

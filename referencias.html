@@ -7,20 +7,23 @@
     <title>Referências - Geo-História Niterói</title>
     <link href="css/main.css" rel="stylesheet" type="text/css">
     <link href="css/pages/referencias.css" rel="stylesheet" type="text/css">
+    
 </head>
 <body>
-<!-- Main Container -->
-<div class="container"> 
+<script src="js/theme.js"></script>
+<div class="container">
   <!-- Navigation -->
-  <header> <a href="index.html">
-    <div>
-      <h4 class="logo">
-        Geo-História Niterói
-      </h4>
-    </div>
-    
+  <header>
+    <a href="index.html">
+      <div>
+        <h4 class="logo">Geo-História Niterói</h4>
+      </div>
     </a>
     <nav>
+      <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+      </button>
       <div class="hamburger">
         <span></span>
         <span></span>
@@ -35,480 +38,497 @@
       </ul>
     </nav>
   </header>
-  
-  <!-- Apresentação das Referências -->
-  <section class="apresentacao" id="apresentacao">
-    <h2>Referências Bibliográficas e Acervos</h2>
-    <p>
-      O <strong>Geo-História Niterói</strong> é resultado de extensa pesquisa em diversas fontes documentais, cartográficas e bibliográficas. Esta página apresenta as principais referências utilizadas na construção do atlas digital, reconhecendo as instituições e acervos que tornaram este projeto possível.
-    </p>
-    <blockquote>
-      "O conhecimento histórico é sempre uma construção coletiva, apoiada nos ombros daqueles que vieram antes de nós."
-      <span>— Carlo Ginzburg</span>
-    </blockquote>
-  </section>
 
-  <!-- Instituições -->
-  <section class="secao-referencias" id="instituicoes">
-    <h3>Instituições e Acervos Consultados</h3>
-    
-    <div class="referencias-grid">
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/Arquivo_Nacional.png" alt="Logo Arquivo Nacional"></div>
-          <h4>AR - Arquivo Nacional</h4>
-        </div>
-        <p>Documentação administrativa e cartográfica relacionada à história de Niterói, incluindo registros do período imperial e da transferência da capital fluminense.</p>
-        <div class="ref-link"><a href="https://www.gov.br/arquivonacional/pt-br" target="_blank">Visitar site</a></div>
+  <main class="referencias-main">
+    <!-- Apresentação das Referências -->
+    <section class="apresentacao reveal is-visible" id="apresentacao">
+      <div class="apresentacao-content">
+        <span class="ref-badge">Fontes, Acervos e Literatura · Geo-História Niterói</span>
+        <h1>Referências Bibliográficas e Acervos</h1>
+        <p>
+          O <strong>Geo-História Niterói</strong> é resultado de extensa pesquisa em diversas fontes documentais, cartográficas e bibliográficas. Esta página apresenta as principais referências utilizadas na construção do atlas digital, reconhecendo as instituições e acervos que tornaram este projeto possível.
+        </p>
+        <blockquote>
+          “O conhecimento histórico é sempre uma construção coletiva, apoiada nos ombros daqueles que vieram antes de nós.”
+          <cite>— Carlo Ginzburg</cite>
+        </blockquote>
       </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/Biblioteca_nacional.png" alt="Logo Biblioteca Nacional"></div>
-          <h4>BN - Biblioteca Nacional</h4>
-        </div>
-        <p>Acervo cartográfico e iconográfico com mapas históricos da Província do Rio de Janeiro e da Vila Real da Praia Grande, além de fotografias e gravuras de Niterói.</p>
-        <div class="ref-link"><a href="https://www.bn.gov.br/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/DDP_Niteroi.png" alt="Logo DDP_Niteroi"></div>
-          <h4>DDP - Divisão de Documentação e Pesquisa da Fundação de Arte de Niterói</h4>
-        </div>
-        <p>Acervo documental e iconográfico sobre a história cultural e artística de Niterói, com ênfase em registros do desenvolvimento urbano da cidade.</p>
-        <div class="ref-link"><a href="https://culturaniteroi.com.br/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/DPHDM.png" alt="Logo DPHDM"></div>
-          <h4>DPHDM - Diretoria do Patrimônio Histórico e Documentação da Marinha</h4>
-        </div>
-        <p>Acervo histórico naval com documentos, mapas e plantas relacionados à Baía de Guanabara e ao desenvolvimento portuário de Niterói.</p>
-        <div class="ref-link"><a href="https://www.marinha.mil.br/dphdm/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/DRM_RJ.png" alt="Logo DRM-RJ"></div>
-          <h4>DRM-RJ</h4>
-        </div>
-        <p>Documentação geológica e cartográfica sobre o território fluminense, incluindo mapas de risco geológico e estudos sobre a formação do relevo de Niterói.</p>
-        <div class="ref-link"><a href="http://www.drm.rj.gov.br/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/IBGE.png" alt="Logo IBGE"></div>
-          <h4>IBGE</h4>
-        </div>
-        <p>Mapas estatísticos, censos históricos e estudos geográficos sobre a região metropolitana do Rio de Janeiro e Niterói.</p>
-        <div class="ref-link"><a href="https://www.ibge.gov.br/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/Instituto_His_Geo_Niteroi.png" alt="Logo Instituto Histórico e Geográfico de Niterói"></div>
-          <h4>IHGN - Instituto Histórico e Geográfico de Niterói</h4>
-        </div>
-        <p>Documentação histórica, fotografias e publicações sobre a história local e regional de Niterói e arredores.</p>
-        <div class="ref-link"><a href="http://ihgn.org.br/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/Mapoteca_do_Exercito.png" alt="Logo Mapoteca do Exército"></div>
-          <h4>Mapoteca do Exército</h4>
-        </div>
-        <p>Acervo cartográfico militar com mapas históricos, cartas topográficas e levantamentos estratégicos da região de Niterói e entorno.</p>
-        <div class="ref-link"><a href="http://www.bdex.eb.mil.br/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/MRE.png" alt="Logo MRE"></div>
-          <h4>MRE - Ministério de Relações Exteriores</h4>
-        </div>
-        <p>Documentação histórica e cartográfica relacionada às relações diplomáticas e ao desenvolvimento urbano de Niterói enquanto capital da província.</p>
-        <div class="ref-link"><a href="https://www.gov.br/mre/" target="_blank">Visitar site</a></div>
-      </div>
-      
-      <div class="item-referencia">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_inst_pes/SIGeo.png" alt="Logo SIGeo"></div>
-          <h4>SIGeo</h4>
-        </div>
-        <p>Sistema de Informações Geográficas com dados espaciais contemporâneos e históricos utilizados na análise da evolução urbana de Niterói.</p>
-        <div class="ref-link"><a href="https://sigeo.niteroi.rj.gov.br/" target="_blank">Visitar site</a></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Bibliografia -->
-  <section class="secao-referencias" id="bibliografia">
-    <h3>Bibliografia</h3>
-    
-    <div class="lista-referencias">
-      <ul class="ref-lista">
-        <li>
-          <span class="ref-autor">ALMEIDA, Ana Paula Campos.</span>
-          <span class="ref-titulo">Luis Antônio Pimentel e a vida cultural nos anos 1930.</span>
-          <span class="ref-publicacao">Niterói: Eduff, 2008.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">BASTOS, Lia Vieira Ramalho.</span>
-          <span class="ref-titulo">Niterói, terra de índio: apagamentos, silenciamentos e reapropriações em torno da figura do Araribóia.</span>
-          <span class="ref-publicacao">Niterói: Eduff, 2018.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">BRAGANÇA, Aníbal.</span>
-          <span class="ref-titulo">Livraria Ideal: do cordel à bibliofilia.</span>
-          <span class="ref-publicacao">São Paulo: Edusp, [s.d.].</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">CAMPOS, Maristela Chicharo.</span>
-          <span class="ref-titulo">O governo da cidade: elites locais e urbanização (1835-1890).</span>
-          <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 2004.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">CAMPOS, Maristela Chicharo.</span>
-          <span class="ref-titulo">Riscando o solo: o primeiro plano de edificação para a Vila Real da Praia Grande.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 1998.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">CORTE, Andréa Telo da.</span>
-          <span class="ref-titulo">Praça da República: poder, identidade e história urbana em Niterói.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 2011.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">CORTE, Andréa Telo da.</span>
-          <span class="ref-titulo">Prestamistas, comerciantes e doutores: uma história dos judeus em Niterói.</span>
-          <span class="ref-publicacao">Rio de Janeiro: Garamond, 2013.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">CORTE, Andréa Telo da; et al.</span>
-          <span class="ref-titulo">Niterói 450 anos: capítulos de sua história.</span>
-          <span class="ref-publicacao">São Paulo: Alameda Casa Editorial, 2024.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">COSTA, Heraldo.</span>
-          <span class="ref-titulo">Centro da cidade e suas ruas nobilitadas.</span>
-          <span class="ref-publicacao">Niterói: Editora do Autor, 2024.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">COSTA, Heraldo.</span>
-          <span class="ref-titulo">À direita da rua Direita.</span>
-          <span class="ref-publicacao">Niterói: Editora do Autor, 2025.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">COSTA, Regina Célia da Silva.</span>
-          <span class="ref-titulo">Marechal Deodoro: a rua do Imperador.</span>
-          <span class="ref-publicacao">Niterói: Nitpress, 2010.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">FORTE, José Mattoso Maia.</span>
-          <span class="ref-titulo">Notas para a história de Niterói.</span>
-          <span class="ref-publicacao">Niterói: Imprensa Oficial, 1935.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">FORTE, José Mattoso Maia.</span>
-          <span class="ref-titulo">O município de Niterói: corografia, história e estatística.</span>
-          <span class="ref-publicacao">Rio de Janeiro: Jornal do Comércio, 1941.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">FREIRE, Rafael de Luna.</span>
-          <span class="ref-titulo">Cinematographo em Nichteroy: história das salas de cinema em Niterói.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros; INEPAC, 2012.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">GAMA, Renata Aymoré.</span>
-          <span class="ref-titulo">Arquiconfraria Nossa Senhora da Conceição: 350 anos de fé e bênçãos.</span>
-          <span class="ref-publicacao">Niterói: DB Editora, 2021.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">GEIGER, Pedro Pinchas.</span>
-          <span class="ref-titulo">Urbanização e industrialização na orla oriental da Baía da Guanabara.</span>
-          <span class="ref-publicacao">Rio de Janeiro: Revista Brasileira de Geografia, 1956.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">IPANEMA, Cybelle.</span>
-          <span class="ref-titulo">Atílio Correia Lima e o seu plano urbanístico para Niterói.</span>
-          <span class="ref-publicacao">Rio de Janeiro: Revista do Instituto Histórico e Geográfico do Rio de Janeiro, 1996. p. 67-70.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">LAMEGO, Alberto Ribeiro.</span>
-          <span class="ref-titulo">O homem e a Guanabara.</span>
-          <span class="ref-publicacao">Rio de Janeiro: IBGE, 2007. (Edição fac-similar de 1948).</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">LESSA, José Luis Honorato.</span>
-          <span class="ref-titulo">A indústria gonçalense no século XIX: origens e processos.</span>
-          <span class="ref-publicacao">São Gonçalo: Apologia, 2023.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">MARTINS, Carolina Machado.</span>
-          <span class="ref-titulo">Água e memória: o sistema de abastecimento de água como patrimônio arquitetônico e urbanístico da cidade de Niterói (1819-1954).</span>
-          <span class="ref-publicacao">Niterói: [s.n.], 2009.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">MARTINS, Ismênia de Lima; KNAUSS, Paulo.</span>
-          <span class="ref-titulo">Cidade múltipla: temas da história de Niterói.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 1997.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">MARTINS, Joubert de Assis.</span>
-          <span class="ref-titulo">Nova Niterói: a orla sepultada, da utopia à agonia.</span>
-          <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 2006.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">MARY, Cristina Pessanha.</span>
-          <span class="ref-titulo">Porto de Nichteroy, uma promessa de autonomia.</span>
-          <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 1988.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">MELO, Victhor Andrade.</span>
-          <span class="ref-titulo">A vida esportiva de Nichteroy (século XIX – 1919).</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 2020.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">MIZUBUTI, Satie.</span>
-          <span class="ref-titulo">O movimento associativo de bairro em Niterói (RJ).</span>
-          <span class="ref-publicacao">São Paulo: Universidade de São Paulo, 1987.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">PONTES, Cristina da Fonte; SILVA, Salvador Mata.</span>
-          <span class="ref-titulo">O bonde em Niterói.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 2008.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">SALGUEIRO, Valéria.</span>
-          <span class="ref-titulo">De pedra e de bronze: um estudo sobre os monumentos – o monumento a Benjamin Constant.</span>
-          <span class="ref-publicacao">Niterói: Eduff, 2008.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">SILVA, Rafael Freitas.</span>
-          <span class="ref-titulo">Araribóia: o indígena que mudou a história do Brasil – uma biografia.</span>
-          <span class="ref-publicacao">Rio de Janeiro: Bazar do Tempo, 2022.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">SOUZA, José Antônio Soares.</span>
-          <span class="ref-titulo">Da Vila Real da Praia Grande à Imperial Cidade de Niterói.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 1993. 2. ed.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">SOUZA, Patrícia Manuela de.</span>
-          <span class="ref-titulo">Da taipa à brita: o uso da rocha na construção de Niterói.</span>
-          <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 2019.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">TEIXEIRA, Fernanda Couto.</span>
-          <span class="ref-titulo">Niterói e o bairro do centro: uma análise morfológica com o método de Caniggia.</span>
-          <span class="ref-publicacao">In: CORTE, Andréa Telo da. (org.). Novos capítulos da história fluminense. Niterói: Funarj, 2014.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">VASCONCELLOS, L.</span>
-          <span class="ref-titulo">Três momentos de um lugar: da enseada de São Lourenço à cabeceira norte da ponte Rio-Niterói.</span>
-          <span class="ref-publicacao">In: Anais do V Seminário de História da Cidade e do Urbanismo. Campinas, 1998.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">WHERS, Carlos.</span>
-          <span class="ref-titulo">Niterói cidade sorriso: a história de um lugar.</span>
-          <span class="ref-publicacao">Rio de Janeiro: [s.n.], 1984.</span>
-        </li>
-        
-        <li>
-          <span class="ref-autor">WHERS, Carlos.</span>
-          <span class="ref-titulo">Capítulos da memória fluminense.</span>
-          <span class="ref-publicacao">Niterói: Niterói Livros, 2002.</span>
-        </li>        
-      </ul>
-    </div>
-  </section>
+    <!-- Instituições -->
+    <section class="secao-referencias reveal" id="instituicoes">
+      <h2 class="section-heading">Instituições e Acervos Consultados</h2>
 
-  <!-- Projetos Relacionados 
-  <section class="secao-referencias" id="projetos">
-    <h3>Inspirações</h3>
-    
-    <div class="referencias-grid projetos-grid">
-      <div class="item-referencia projeto">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_projetos/imagineRio.png" alt="Logo imagineRio" title="imagineRio"></div>
-          <h4>imagineRio</h4>
-        </div>
-        <p>Plataforma digital que apresenta a evolução histórica e espacial da cidade do Rio de Janeiro. Desenvolvido pela Rice University, serviu como inspiração metodológica para o Geo-História Niterói.</p>
-        <div class="ref-link"><a href="https://imaginerio.org" target="_blank">Visitar projeto</a></div>
-      </div>
-      
-      <div class="item-referencia projeto">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_projetos/PDPA.png" alt="Logo PDPA" title="PDPA - Programa de Desenvolvimento de Projetos Aplicados"></div>
-          <h4>PDPA - Programa de Desenvolvimento de Projetos Aplicados</h4>
-        </div>
-        <p>Iniciativa da Prefeitura de Niterói em parceria com a UFF que financiou o projeto "Niterói: A água, a cidade e a montanha", base para o desenvolvimento do Geo-História Niterói.</p>
-        <div class="ref-link"><a href="https://www.pdpa.niteroi.rj.gov.br/" target="_blank">Visitar projeto</a></div>
-      </div>
-      
-      <div class="item-referencia projeto">
-        <div class="ref-header">
-          <div class="ref-icon"><img src="images/logos_projetos/Atlas_America_Lusa.png" alt="Logo Atlas Digital da América Lusa" title="Atlas Digital da América Lusa"></div>
-          <h4>Atlas Digital da América Lusa</h4>
-        </div>
-        <p>Projeto desenvolvido pela Universidade de Brasília que mapeia as estruturas administrativas, eclesiásticas e de povoamento da América portuguesa.</p>
-        <div class="ref-link"><a href="http://lhs.unb.br/atlas" target="_blank">Visitar projeto</a></div>
-      </div>
-    </div>
-  </section>-->
+      <div class="referencias-grid">
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/Arquivo_Nacional.png" alt="Logo Arquivo Nacional"></div>
+            <h3>AR - Arquivo Nacional</h3>
+          </div>
+          <p>Documentação administrativa e cartográfica relacionada à história de Niterói, incluindo registros do período imperial e da transferência da capital fluminense.</p>
+          <div class="ref-link"><a href="https://www.gov.br/arquivonacional/pt-br" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
 
-  <!-- Fontes de Dados
-  <section class="secao-referencias" id="dados">
-    <h3>Fontes de Dados Geográficos</h3>
-    
-    <div class="tabela-referencias">
-      <table>
-        <thead>
-          <tr>
-            <th>Camada</th>
-            <th>Fonte</th>
-            <th>Período</th>
-            <th>Formato</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Modelo Digital de Elevação</td>
-            <td>INPE/TOPODATA</td>
-            <td>2011</td>
-            <td>GeoTIFF</td>
-          </tr>
-          <tr>
-            <td>Hidrografia Histórica</td>
-            <td>Arquivo Público de Niterói / Cartas Topográficas</td>
-            <td>1833-1950</td>
-            <td>Shapefile</td>
-          </tr>
-          <tr>
-            <td>Logradouros</td>
-            <td>Prefeitura de Niterói / Pesquisa Documental</td>
-            <td>1820-2020</td>
-            <td>GeoJSON</td>
-          </tr>
-          <tr>
-            <td>Edificações Históricas</td>
-            <td>Levantamento de Campo / Iconografia</td>
-            <td>1850-2020</td>
-            <td>GeoJSON</td>
-          </tr>
-          <tr>
-            <td>Limites Administrativos</td>
-            <td>IBGE / Arquivo Nacional</td>
-            <td>1833-2020</td>
-            <td>Shapefile</td>
-          </tr>
-          <tr>
-            <td>Área Urbana</td>
-            <td>Interpretação de Mapas Históricos</td>
-            <td>1820-2020</td>
-            <td>GeoJSON</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section> -->
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/Biblioteca_nacional.png" alt="Logo Biblioteca Nacional"></div>
+            <h3>BN - Biblioteca Nacional</h3>
+          </div>
+          <p>Acervo cartográfico e iconográfico com mapas históricos da Província do Rio de Janeiro e da Vila Real da Praia Grande, além de fotografias e gravuras de Niterói.</p>
+          <div class="ref-link"><a href="https://www.bn.gov.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
 
-  <!-- Agradecimentos -->
-  <section class="secao-referencias" id="agradecimentos">
-    <h3>Agradecimentos</h3>
-    
-    <div class="agradecimentos">
-      <p>O projeto Geo-História Niterói agradece especialmente:</p>
-      <ul>
-        <li>À Prefeitura Municipal de Niterói, pelo apoio financeiro através do PDPA;</li>
-        <li>À Universidade Federal Fluminense, pelo suporte institucional;</li>
-        <li>Ao Departamento de Geografia e ao Instituto de Geociências da UFF;</li>
-        <li>Aos funcionários do Arquivo Público de Niterói;</li>
-        <li>Aos pesquisadores e estudantes que contribuíram com o levantamento de dados;</li>
-        <li>À comunidade de desenvolvedores de software livre, especialmente OpenLayers e QGIS;</li>
-        <li>A todos que direta ou indiretamente contribuíram para a realização deste projeto.</li>
-      </ul>
-    </div>
-  </section>
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/DDP_Niteroi.png" alt="Logo DDP Niterói"></div>
+            <h3>DDP - Divisão de Documentação e Pesquisa da Fundação de Arte de Niterói</h3>
+          </div>
+          <p>Acervo documental e iconográfico sobre a história cultural e artística de Niterói, com ênfase em registros do desenvolvimento urbano da cidade.</p>
+          <div class="ref-link"><a href="https://culturaniteroi.com.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/DPHDM.png" alt="Logo DPHDM"></div>
+            <h3>DPHDM - Diretoria do Patrimônio Histórico e Documentação da Marinha</h3>
+          </div>
+          <p>Acervo histórico naval com documentos, mapas e plantas relacionados à Baía de Guanabara e ao desenvolvimento portuário de Niterói.</p>
+          <div class="ref-link"><a href="https://www.marinha.mil.br/dphdm/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/DRM_RJ.png" alt="Logo DRM-RJ"></div>
+            <h3>DRM-RJ</h3>
+          </div>
+          <p>Documentação geológica e cartográfica sobre o território fluminense, incluindo mapas de risco geológico e estudos sobre a formação do relevo de Niterói.</p>
+          <div class="ref-link"><a href="http://www.drm.rj.gov.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/IBGE.png" alt="Logo IBGE"></div>
+            <h3>IBGE</h3>
+          </div>
+          <p>Mapas estatísticos, censos históricos e estudos geográficos sobre a região metropolitana do Rio de Janeiro e Niterói.</p>
+          <div class="ref-link"><a href="https://www.ibge.gov.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/Instituto_His_Geo_Niteroi.png" alt="Logo Instituto Histórico e Geográfico de Niterói"></div>
+            <h3>IHGN - Instituto Histórico e Geográfico de Niterói</h3>
+          </div>
+          <p>Documentação histórica, fotografias e publicações sobre a história local e regional de Niterói e arredores.</p>
+          <div class="ref-link"><a href="http://ihgn.org.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/Mapoteca_do_Exercito.png" alt="Logo Mapoteca do Exército"></div>
+            <h3>Mapoteca do Exército</h3>
+          </div>
+          <p>Acervo cartográfico militar com mapas históricos, cartas topográficas e levantamentos estratégicos da região de Niterói e entorno.</p>
+          <div class="ref-link"><a href="http://www.bdex.eb.mil.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/MRE.png" alt="Logo MRE"></div>
+            <h3>MRE - Ministério de Relações Exteriores</h3>
+          </div>
+          <p>Documentação histórica e cartográfica relacionada às relações diplomáticas e ao desenvolvimento urbano de Niterói enquanto capital da província.</p>
+          <div class="ref-link"><a href="https://www.gov.br/mre/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+
+        <article class="item-referencia">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_inst_pes/SIGeo.png" alt="Logo SIGeo"></div>
+            <h3>SIGeo</h3>
+          </div>
+          <p>Sistema de Informações Geográficas com dados espaciais contemporâneos e históricos utilizados na análise da evolução urbana de Niterói.</p>
+          <div class="ref-link"><a href="https://sigeo.niteroi.rj.gov.br/" target="_blank" rel="noopener">Visitar site</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bibliografia -->
+    <section class="secao-referencias reveal" id="bibliografia">
+      <h2 class="section-heading">Bibliografia</h2>
+
+      <div class="lista-referencias">
+        <ul class="ref-lista">
+          <li>
+            <span class="ref-autor">ALMEIDA, Ana Paula Campos.</span>
+            <span class="ref-titulo">Luis Antônio Pimentel e a vida cultural nos anos 1930.</span>
+            <span class="ref-publicacao">Niterói: Eduff, 2008.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">BASTOS, Lia Vieira Ramalho.</span>
+            <span class="ref-titulo">Niterói, terra de índio: apagamentos, silenciamentos e reapropriações em torno da figura do Araribóia.</span>
+            <span class="ref-publicacao">Niterói: Eduff, 2018.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">BRAGANÇA, Aníbal.</span>
+            <span class="ref-titulo">Livraria Ideal: do cordel à bibliofilia.</span>
+            <span class="ref-publicacao">São Paulo: Edusp, [s.d.].</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">CAMPOS, Maristela Chicharo.</span>
+            <span class="ref-titulo">O governo da cidade: elites locais e urbanização (1835-1890).</span>
+            <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 2004.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">CAMPOS, Maristela Chicharo.</span>
+            <span class="ref-titulo">Riscando o solo: o primeiro plano de edificação para a Vila Real da Praia Grande.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 1998.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">CORTE, Andréa Telo da.</span>
+            <span class="ref-titulo">Praça da República: poder, identidade e história urbana em Niterói.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 2011.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">CORTE, Andréa Telo da.</span>
+            <span class="ref-titulo">Prestamistas, comerciantes e doutores: uma história dos judeus em Niterói.</span>
+            <span class="ref-publicacao">Rio de Janeiro: Garamond, 2013.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">CORTE, Andréa Telo da; et al.</span>
+            <span class="ref-titulo">Niterói 450 anos: capítulos de sua história.</span>
+            <span class="ref-publicacao">São Paulo: Alameda Casa Editorial, 2024.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">COSTA, Heraldo.</span>
+            <span class="ref-titulo">Centro da cidade e suas ruas nobilitadas.</span>
+            <span class="ref-publicacao">Niterói: Editora do Autor, 2024.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">COSTA, Heraldo.</span>
+            <span class="ref-titulo">À direita da rua Direita.</span>
+            <span class="ref-publicacao">Niterói: Editora do Autor, 2025.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">COSTA, Regina Célia da Silva.</span>
+            <span class="ref-titulo">Marechal Deodoro: a rua do Imperador.</span>
+            <span class="ref-publicacao">Niterói: Nitpress, 2010.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">FORTE, José Mattoso Maia.</span>
+            <span class="ref-titulo">Notas para a história de Niterói.</span>
+            <span class="ref-publicacao">Niterói: Imprensa Oficial, 1935.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">FORTE, José Mattoso Maia.</span>
+            <span class="ref-titulo">O município de Niterói: corografia, história e estatística.</span>
+            <span class="ref-publicacao">Rio de Janeiro: Jornal do Comércio, 1941.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">FREIRE, Rafael de Luna.</span>
+            <span class="ref-titulo">Cinematographo em Nichteroy: história das salas de cinema em Niterói.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros; INEPAC, 2012.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">GAMA, Renata Aymoré.</span>
+            <span class="ref-titulo">Arquiconfraria Nossa Senhora da Conceição: 350 anos de fé e bênçãos.</span>
+            <span class="ref-publicacao">Niterói: DB Editora, 2021.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">GEIGER, Pedro Pinchas.</span>
+            <span class="ref-titulo">Urbanização e industrialização na orla oriental da Baía da Guanabara.</span>
+            <span class="ref-publicacao">Rio de Janeiro: Revista Brasileira de Geografia, 1956.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">IPANEMA, Cybelle.</span>
+            <span class="ref-titulo">Atílio Correia Lima e o seu plano urbanístico para Niterói.</span>
+            <span class="ref-publicacao">Rio de Janeiro: Revista do Instituto Histórico e Geográfico do Rio de Janeiro, 1996. p. 67-70.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">LAMEGO, Alberto Ribeiro.</span>
+            <span class="ref-titulo">O homem e a Guanabara.</span>
+            <span class="ref-publicacao">Rio de Janeiro: IBGE, 2007. (Edição fac-similar de 1948).</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">LESSA, José Luis Honorato.</span>
+            <span class="ref-titulo">A indústria gonçalense no século XIX: origens e processos.</span>
+            <span class="ref-publicacao">São Gonçalo: Apologia, 2023.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">MARTINS, Carolina Machado.</span>
+            <span class="ref-titulo">Água e memória: o sistema de abastecimento de água como patrimônio arquitetônico e urbanístico da cidade de Niterói (1819-1954).</span>
+            <span class="ref-publicacao">Niterói: [s.n.], 2009.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">MARTINS, Ismênia de Lima; KNAUSS, Paulo.</span>
+            <span class="ref-titulo">Cidade múltipla: temas da história de Niterói.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 1997.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">MARTINS, Joubert de Assis.</span>
+            <span class="ref-titulo">Nova Niterói: a orla sepultada, da utopia à agonia.</span>
+            <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 2006.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">MARY, Cristina Pessanha.</span>
+            <span class="ref-titulo">Porto de Nichteroy, uma promessa de autonomia.</span>
+            <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 1988.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">MELO, Victhor Andrade.</span>
+            <span class="ref-titulo">A vida esportiva de Nichteroy (século XIX – 1919).</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 2020.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">MIZUBUTI, Satie.</span>
+            <span class="ref-titulo">O movimento associativo de bairro em Niterói (RJ).</span>
+            <span class="ref-publicacao">São Paulo: Universidade de São Paulo, 1987.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">PONTES, Cristina da Fonte; SILVA, Salvador Mata.</span>
+            <span class="ref-titulo">O bonde em Niterói.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 2008.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">SALGUEIRO, Valéria.</span>
+            <span class="ref-titulo">De pedra e de bronze: um estudo sobre os monumentos – o monumento a Benjamin Constant.</span>
+            <span class="ref-publicacao">Niterói: Eduff, 2008.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">SILVA, Rafael Freitas.</span>
+            <span class="ref-titulo">Araribóia: o indígena que mudou a história do Brasil – uma biografia.</span>
+            <span class="ref-publicacao">Rio de Janeiro: Bazar do Tempo, 2022.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">SOUZA, José Antônio Soares.</span>
+            <span class="ref-titulo">Da Vila Real da Praia Grande à Imperial Cidade de Niterói.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 1993. 2. ed.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">SOUZA, Patrícia Manuela de.</span>
+            <span class="ref-titulo">Da taipa à brita: o uso da rocha na construção de Niterói.</span>
+            <span class="ref-publicacao">Niterói: Universidade Federal Fluminense, 2019.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">TEIXEIRA, Fernanda Couto.</span>
+            <span class="ref-titulo">Niterói e o bairro do centro: uma análise morfológica com o método de Caniggia.</span>
+            <span class="ref-publicacao">In: CORTE, Andréa Telo da. (org.). Novos capítulos da história fluminense. Niterói: Funarj, 2014.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">VASCONCELLOS, L.</span>
+            <span class="ref-titulo">Três momentos de um lugar: da enseada de São Lourenço à cabeceira norte da ponte Rio-Niterói.</span>
+            <span class="ref-publicacao">In: Anais do V Seminário de História da Cidade e do Urbanismo. Campinas, 1998.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">WHERS, Carlos.</span>
+            <span class="ref-titulo">Niterói cidade sorriso: a história de um lugar.</span>
+            <span class="ref-publicacao">Rio de Janeiro: [s.n.], 1984.</span>
+          </li>
+
+          <li>
+            <span class="ref-autor">WHERS, Carlos.</span>
+            <span class="ref-titulo">Capítulos da memória fluminense.</span>
+            <span class="ref-publicacao">Niterói: Niterói Livros, 2002.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projetos Relacionados
+    <section class="secao-referencias reveal" id="projetos">
+      <h2 class="section-heading">Inspirações</h2>
+
+      <div class="referencias-grid projetos-grid">
+        <article class="item-referencia projeto">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_projetos/imagineRio.png" alt="Logo imagineRio" title="imagineRio"></div>
+            <h3>imagineRio</h3>
+          </div>
+          <p>Plataforma digital que apresenta a evolução histórica e espacial da cidade do Rio de Janeiro. Desenvolvido pela Rice University, serviu como inspiração metodológica para o Geo-História Niterói.</p>
+          <div class="ref-link"><a href="https://imaginerio.org" target="_blank" rel="noopener">Visitar projeto</a></div>
+        </article>
+
+        <article class="item-referencia projeto">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_projetos/PDPA.png" alt="Logo PDPA" title="PDPA - Programa de Desenvolvimento de Projetos Aplicados"></div>
+            <h3>PDPA - Programa de Desenvolvimento de Projetos Aplicados</h3>
+          </div>
+          <p>Iniciativa da Prefeitura de Niterói em parceria com a UFF que financiou o projeto “Niterói: A água, a cidade e a montanha”, base para o desenvolvimento do Geo-História Niterói.</p>
+          <div class="ref-link"><a href="https://www.pdpa.niteroi.rj.gov.br/" target="_blank" rel="noopener">Visitar projeto</a></div>
+        </article>
+
+        <article class="item-referencia projeto">
+          <div class="ref-header">
+            <div class="ref-icon"><img src="images/logos_projetos/Atlas_America_Lusa.png" alt="Logo Atlas Digital da América Lusa" title="Atlas Digital da América Lusa"></div>
+            <h3>Atlas Digital da América Lusa</h3>
+          </div>
+          <p>Projeto desenvolvido pela Universidade de Brasília que mapeia as estruturas administrativas, eclesiásticas e de povoamento da América portuguesa.</p>
+          <div class="ref-link"><a href="http://lhs.unb.br/atlas" target="_blank" rel="noopener">Visitar projeto</a></div>
+        </article>
+      </div>
+    </section> -->
+
+    <!-- Fontes de Dados
+    <section class="secao-referencias reveal" id="dados">
+      <h2 class="section-heading">Fontes de Dados Geográficos</h2>
+
+      <div class="tabela-referencias">
+        <table>
+          <thead>
+            <tr>
+              <th>Camada</th>
+              <th>Fonte</th>
+              <th>Período</th>
+              <th>Formato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Modelo Digital de Elevação</td>
+              <td>INPE/TOPODATA</td>
+              <td>2011</td>
+              <td>GeoTIFF</td>
+            </tr>
+            <tr>
+              <td>Hidrografia Histórica</td>
+              <td>Arquivo Público de Niterói / Cartas Topográficas</td>
+              <td>1833-1950</td>
+              <td>Shapefile</td>
+            </tr>
+            <tr>
+              <td>Logradouros</td>
+              <td>Prefeitura de Niterói / Pesquisa Documental</td>
+              <td>1820-2020</td>
+              <td>GeoJSON</td>
+            </tr>
+            <tr>
+              <td>Edificações Históricas</td>
+              <td>Levantamento de Campo / Iconografia</td>
+              <td>1850-2020</td>
+              <td>GeoJSON</td>
+            </tr>
+            <tr>
+              <td>Limites Administrativos</td>
+              <td>IBGE / Arquivo Nacional</td>
+              <td>1833-2020</td>
+              <td>Shapefile</td>
+            </tr>
+            <tr>
+              <td>Área Urbana</td>
+              <td>Interpretação de Mapas Históricos</td>
+              <td>1820-2020</td>
+              <td>GeoJSON</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section> -->
+
+    <!-- Agradecimentos -->
+    <section class="secao-referencias reveal" id="agradecimentos">
+      <h2 class="section-heading">Agradecimentos</h2>
+
+      <div class="agradecimentos">
+        <p>O projeto Geo-História Niterói agradece especialmente:</p>
+        <ul>
+          <li>À Prefeitura Municipal de Niterói, pelo apoio financeiro através do PDPA;</li>
+          <li>À Universidade Federal Fluminense, pelo suporte institucional;</li>
+          <li>Ao Departamento de Geografia e ao Instituto de Geociências da UFF;</li>
+          <li>Aos funcionários do Arquivo Público de Niterói;</li>
+          <li>Aos pesquisadores e estudantes que contribuíram com o levantamento de dados;</li>
+          <li>À comunidade de desenvolvedores de software livre, especialmente OpenLayers e QGIS;</li>
+          <li>A todos que direta ou indiretamente contribuíram para a realização deste projeto.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer Section -->
-  <section class="footer_banner" id="contact">
-    <h2 class="hidden">Footer Banner Section </h2>
+  <footer class="footer_banner" id="contact">
+    <h2 class="hidden">Apoio Institucional</h2>
     <p class="hero_header">APOIO</p>
-
-    <div style="text-align: center;">
-    <a href="https://www.niteroi.rj.gov.br/"><img src="images/Niteroi.png" hspace="15" vspace="25"></a>
-    <a href="https://www.pdpa.niteroi.rj.gov.br/"><img src="images/logo-PDPA.png" hspace="15" vspace="25"></a>
-    <a href="https://www.somosfec.org.br/"><img src="images/logo-fec.png" hspace="15" vspace="25"></a>
-    <a href="https://www.uff.br/"><img src="images/logo-uff.png" hspace="15" vspace="25"></a>
-    <a href="https://www.geociencias.uff.br/"><img src="images/logo_geociencias.png" hspace="15" vspace="25"></a>
-    <a href="https://www.next.uff.br/"><img src="images/logo_next.png" hspace="15" vspace="25"></a>
+    <div class="footer-logos">
+      <a href="https://www.niteroi.rj.gov.br/" target="_blank" rel="noopener"><img src="images/Niteroi.png" alt="Prefeitura Municipal de Niterói"></a>
+      <a href="https://www.pdpa.niteroi.rj.gov.br/" target="_blank" rel="noopener"><img src="images/logo-PDPA.png" alt="PDPA Niterói"></a>
+      <a href="https://www.somosfec.org.br/" target="_blank" rel="noopener"><img src="images/logo-fec.png" alt="FEC - Fundação Euclides da Cunha"></a>
+      <a href="https://www.uff.br/" target="_blank" rel="noopener"><img src="images/logo-uff.png" alt="Universidade Federal Fluminense"></a>
+      <a href="https://www.geociencias.uff.br/" target="_blank" rel="noopener"><img src="images/logo_geociencias.png" alt="Instituto de Geociências UFF"></a>
+      <a href="https://www.next.uff.br/" target="_blank" rel="noopener"><img src="images/logo_next.png" alt="NEXT UFF"></a>
+      <a href="https://www.faperj.br/" target="_blank" rel="noopener"><img src="images/logo_faperj_vinho_completo.png" alt="FAPERJ"></a>
     </div>
+  </footer>
 
-  </section>
   <!-- Copyrights Section -->
-  <div class="copyright">&copy; Copyright 2025. UFF - Todos os direitos reservados.<br>
-  </div>
+  <div class="copyright">&copy; Copyright 2026. UFF - Todos os direitos reservados.</div>
 </div>
 <!-- Main Container Ends -->
+
 <script>
-  // Hamburger menu toggle - improved implementation
   document.addEventListener('DOMContentLoaded', function() {
+    // Menu mobile
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('header nav ul');
-    
+
     if (hamburger && navMenu) {
       hamburger.addEventListener('click', function() {
-        console.log('Hamburger clicked');
         this.classList.toggle('open');
         navMenu.classList.toggle('show');
       });
-      
-      // Close menu when clicking on a link
-      const navLinks = document.querySelectorAll('nav ul li a');
-      navLinks.forEach(link => {
+
+      document.querySelectorAll('nav ul li a').forEach(link => {
         link.addEventListener('click', function() {
           hamburger.classList.remove('open');
           navMenu.classList.remove('show');
         });
       });
+    }
+
+    // Animação suave de entrada ao rolar
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => observer.observe(el));
     } else {
-      console.error('Hamburger menu elements not found');
+      revealEls.forEach(el => el.classList.add('is-visible'));
     }
   });
 </script>

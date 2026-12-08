@@ -1,45 +1,73 @@
 /* ==========================================================================
-   Iconografia - Apresentação
+   Iconografia - Layout Principal e Apresentação (Tema Claro & Escuro)
    ========================================================================== */
 
-.apresentacao {
-    background: var(--bg-light);
-    padding: 2.5rem 1.5rem 2rem;
-    border-radius: 12px;
-    margin: 2.5rem 0 1.5rem;
-    box-shadow: var(--shadow-sm);
+.ico-main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.2rem 1.25rem 0.5rem;
+    box-sizing: border-box;
 }
 
-.apresentacao h2 {
-    color: var(--color-primary);
-    font-size: 2rem;
-    margin-bottom: 1rem;
+.apresentacao {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-top: 4px solid var(--primary-color);
+    border-radius: var(--border-radius-xl);
+    padding: 2.2rem 2rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: var(--shadow-lg);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.apresentacao::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238a3d28' stroke-width='0.7' stroke-opacity='0.28'%3E%3Cpath d='M0 40 Q 40 25, 80 40 T 160 40'/%3E%3Cpath d='M0 80 Q 40 65, 80 80 T 160 80'/%3E%3Cpath d='M0 120 Q 40 105, 80 120 T 160 120'/%3E%3Cline x1='80' y1='0' x2='80' y2='160' stroke-dasharray='3 4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.apresentacao-content {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
     text-align: center;
 }
 
+.ico-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border-soft);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+}
+
+.apresentacao h1 {
+    color: var(--primary-color);
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin: 0 0 0.95rem 0;
+    line-height: 1.2;
+}
+
 .apresentacao p {
-    max-width: 800px;
-    margin: 0 auto 1.2rem;
-    font-size: 1.12rem;
-    color: var(--color-text);
-    text-align: justify;
-}
-
-.apresentacao blockquote {
-    font-style: italic;
-    color: var(--color-text-muted);
-    border-left: 4px solid var(--color-primary);
-    margin: 1.2rem auto;
-    padding-left: 1rem;
-    max-width: 700px;
-}
-
-.apresentacao blockquote span {
-    display: block;
-    font-size: 0.98rem;
-    color: var(--color-text-light);
-    margin-top: 0.5rem;
-    text-align: right;
+    font-size: 1.03rem;
+    line-height: 1.68;
+    color: var(--text-primary);
+    text-align: left;
+    margin: 0 auto;
 }
 
 
@@ -49,20 +77,18 @@
 
 .ico,
 .ico-dlg {
-    --c1: var(--primary-color, #732a0f);
-    --c2: #8a3d28;
-    --tg: #f0e6da;
-    --tgt: #6b3a2c;
-    --bd: #e0d2c0;
-    --mu: var(--text-secondary, #444);
-    --s1: #f5eee6;
+    --c1: var(--primary-color);
+    --c2: var(--primary-medium);
+    --tg: var(--primary-soft);
+    --tgt: var(--primary-color);
+    --bd: var(--border-warm);
+    --mu: var(--text-secondary);
+    --s1: var(--surface-soft);
 }
 
 .ico {
     font-weight: 400;
-    max-width: 1180px;
-    margin: 0 auto 3rem;
-    padding: 0 1rem;
+    margin: 0 auto 1.5rem;
 }
 
 .ico [hidden] {
@@ -71,33 +97,88 @@
 
 .ico-cnt {
     color: var(--mu);
-    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.8rem 0;
 }
 
 .ico-bar {
     display: flex;
-    gap: 8px;
-    margin-bottom: 1.2rem;
+    gap: 10px;
+    margin-bottom: 1.25rem;
 }
 
 .ico-fbtn {
     flex: none;
+    font-weight: 600;
 }
 
 .ico-lay {
     display: grid;
-    gap: 1.2rem;
+    gap: 1.35rem;
+}
+
+.ico-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-card);
+    border: 1px solid var(--bd);
+    border-radius: var(--border-radius-lg);
+    padding: 0.75rem 1.1rem;
+    margin-bottom: 1.15rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.ico-sort .ico-cnt {
+    margin-bottom: 0;
+}
+
+.ico-sort label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mu);
+    font-size: 0.92rem;
+}
+
+.ico-sort select {
+    font: inherit;
+    color: var(--text-primary);
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background: var(--surface-soft);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.ico-sort select:hover {
+    border-color: var(--c1);
+}
+
+.ico-sort select:focus-visible {
+    outline: 2px solid var(--c2);
+    outline-offset: 2px;
 }
 
 @media (min-width: 900px) {
     .ico-lay {
-        grid-template-columns: 250px 1fr;
+        grid-template-columns: 265px 1fr;
         align-items: start;
     }
 
     .ico-fp {
         position: sticky;
         top: calc(var(--header-height, 50px) + 16px);
+        background: var(--surface-card);
+        border: 1px solid var(--bd);
+        border-radius: var(--border-radius-lg);
+        padding: 1.15rem 1.1rem;
+        box-shadow: var(--shadow-sm);
     }
 
     .ico-fbtn {
@@ -108,6 +189,11 @@
 @media (max-width: 899px) {
     .ico-fp {
         display: none;
+        background: var(--surface-card);
+        border: 1px solid var(--bd);
+        border-radius: var(--border-radius-lg);
+        padding: 1.1rem;
+        box-shadow: var(--shadow-sm);
     }
 
     .ico-fp.open {
@@ -123,23 +209,45 @@
 .ico button,
 .ico-dlg button {
     font: inherit;
-    color: inherit;
-    background: #fff;
-    border: 1px solid var(--bd);
-    border-radius: 8px;
-    padding: 10px 14px;
-    min-height: 44px;
+    color: var(--text-primary);
+    background: var(--surface-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 9px 14px;
+    min-height: 42px;
     cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.16s ease;
+}
+
+.ico button:hover,
+.ico-dlg button:hover {
+    border-color: var(--c1);
+    color: var(--c1);
 }
 
 .ico input {
     font: inherit;
+    color: var(--text-primary);
     width: 100%;
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--bd);
-    border-radius: 8px;
-    background: #fff;
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ico input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.ico input:focus {
+    border-color: var(--c1);
 }
 
 .ico button:focus:not(:focus-visible),
@@ -161,8 +269,13 @@
     margin: 0 0 1.2rem;
 }
 
+.ico fieldset:last-of-type {
+    margin-bottom: 0.6rem;
+}
+
 .ico legend {
     font-weight: 700;
+    font-size: 0.95rem;
     color: var(--c1);
     margin-bottom: 8px;
     padding: 0;
@@ -181,24 +294,41 @@
 
 .ico .chip {
     border-radius: 999px;
-    min-height: 40px;
-    padding: 6px 12px;
-    font-size: 0.95rem;
+    min-height: 36px;
+    padding: 5px 12px;
+    font-size: 0.88rem;
+    background: var(--surface-soft);
+    border-color: var(--bd);
 }
 
 .ico .chip[aria-pressed="true"] {
-    background: var(--c1);
-    color: #fff;
-    border-color: var(--c1);
+    color: #ffffff;
+    border-color: transparent;
+    background: radial-gradient(
+        120% 100% at 50% 0%,
+        var(--accent-top) 0%,
+        var(--accent-bottom) 100%
+    );
+    box-shadow: 0 3px 8px var(--accent-shadow);
+}
+
+.ico #clr {
+    width: 100%;
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: var(--surface-soft);
 }
 
 .ico .tag {
     display: inline-block;
-    font-size: 0.8rem;
-    padding: 2px 8px;
-    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
     background: var(--tg);
     color: var(--tgt);
+    border: 1px solid var(--primary-border-soft);
 }
 
 
@@ -208,18 +338,29 @@
 
 .ico-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
     gap: 1.2rem;
 }
 
 .ico .card {
-    background: #fff;
+    background: var(--surface-card);
     border: 1px solid var(--bd);
-    border-radius: 10px;
+    border-radius: var(--border-radius-lg);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-sm);
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        border-color 0.2s ease,
+        background-color 0.25s ease;
+}
+
+.ico .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--c1);
+    box-shadow: var(--shadow-md);
 }
 
 .ico .open {
@@ -239,7 +380,9 @@
     justify-content: center;
     aspect-ratio: 5 / 3;
     background: var(--s1);
+    border-bottom: 1px solid var(--bd);
     position: relative;
+    overflow: hidden;
 }
 
 .ico .th img {
@@ -247,13 +390,19 @@
     height: 100%;
     object-fit: contain;
     display: block;
+    transition: transform 0.3s ease;
+}
+
+.ico .card:hover .th img {
+    transform: scale(1.03);
 }
 
 .ico .th .tag {
     position: absolute;
     top: 8px;
     left: 8px;
-    background: #fff;
+    background: var(--surface-card);
+    box-shadow: var(--shadow-sm);
 }
 
 .noimg {
@@ -263,42 +412,53 @@
 
 .ico .bd {
     display: block;
-    padding: 12px 14px;
+    padding: 13px 15px;
 }
 
 .ico .ti {
     display: block;
     font-weight: 700;
-    font-size: 1.1rem;
-    line-height: 1.25;
+    font-size: 1.05rem;
+    line-height: 1.3;
     color: var(--c1);
 }
 
 .ico .dt {
     display: block;
     font-weight: 700;
-    margin-top: 4px;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-top: 5px;
 }
 
 .ico .au,
 .ico .ac {
     display: block;
     color: var(--mu);
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    margin-top: 2px;
 }
 
 .ico .ca {
     display: flex;
     margin-top: auto;
     border-top: 1px solid var(--bd);
+    background: var(--surface-soft);
 }
 
 .ico .ca button {
     flex: 1;
     border: 0;
     border-radius: 0;
-    background: none;
-    font-size: 0.95rem;
+    background: transparent;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ico .ca button:hover {
+    background: var(--primary-soft);
+    color: var(--c1);
 }
 
 .ico .ca button + button {
@@ -308,6 +468,11 @@
 .ico .empty {
     grid-column: 1 / -1;
     color: var(--mu);
+    background: var(--surface-card);
+    border: 1px solid var(--bd);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
 }
 
 
@@ -318,18 +483,20 @@
 .ico-dlg {
     font-weight: 400;
     margin: auto;
-    border: 0;
+    border: 1px solid var(--border-color);
     padding: 0;
     width: min(1100px, 94vw);
     max-height: 92dvh;
-    border-radius: 12px;
-    background: #fff;
-    color: var(--text-primary, #000);
+    border-radius: var(--border-radius-xl);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-xl);
     overflow: auto;
 }
 
 .ico-dlg::backdrop {
-    background: rgba(30, 15, 10, 0.65);
+    background: rgba(20, 12, 9, 0.72);
+    backdrop-filter: blur(4px);
 }
 
 @media (max-width: 899px) {
@@ -338,6 +505,7 @@
         max-width: 100vw;
         height: 100dvh;
         max-height: 100dvh;
+        border: 0;
         border-radius: 0;
         margin: 0;
     }
@@ -347,25 +515,27 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
-    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding: 10px 14px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
     border-bottom: 1px solid var(--bd);
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--surface-card);
     z-index: 2;
 }
 
 .ico-dlg .sp {
     flex: 1;
     text-align: center;
+    font-size: 0.92rem;
+    font-weight: 600;
     color: var(--mu);
 }
 
 .ico-dlg .dbody {
     display: grid;
-    gap: 18px;
-    padding: 16px;
+    gap: 20px;
+    padding: 18px;
 }
 
 @media (min-width: 900px) {
@@ -379,7 +549,8 @@
     height: 56dvh;
     min-height: 300px;
     background: var(--s1);
-    border-radius: 8px;
+    border: 1px solid var(--bd);
+    border-radius: var(--border-radius-lg);
     overflow: hidden;
 }
 
@@ -411,8 +582,8 @@
 
 .ico-dlg .zc {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
+    right: 10px;
+    bottom: 10px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -421,15 +592,17 @@
 .ico-dlg .zc button {
     width: 44px;
     padding: 0;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
 }
 
 .ico-dlg h2 {
-    font-size: 1.6rem;
-    line-height: 1.2;
+    font-size: 1.5rem;
+    line-height: 1.25;
     margin: 0 0 8px;
     color: var(--c1);
-    letter-spacing: var(--letter-spacing-sm, 1px);
+    letter-spacing: 0.3px;
 }
 
 
@@ -438,7 +611,8 @@
    ========================================================================== */
 
 #mt p {
-    margin: 0 0 4px;
+    margin: 0 0 6px;
+    line-height: 1.55;
 }
 
 #mt .mu {
@@ -446,7 +620,8 @@
 }
 
 #mt .desc {
-    margin: 10px 0;
+    margin: 12px 0;
+    color: var(--text-primary);
 }
 
 #mt details {
@@ -458,6 +633,7 @@
     cursor: pointer;
     padding: 12px 0;
     font-weight: 700;
+    color: var(--c1);
 }
 
 #mt .row {
@@ -466,6 +642,7 @@
     gap: 12px;
     padding: 8px 0;
     border-top: 1px solid var(--bd);
+    font-size: 0.94rem;
 }
 
 #mt .row span:first-child {
@@ -476,13 +653,26 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 8px;
+}
+
+#mt .acts button[data-a="wm"] {
+    color: #ffffff;
+    border-color: transparent;
+    font-weight: 700;
+    background: radial-gradient(
+        120% 100% at 50% 0%,
+        var(--accent-top) 0%,
+        var(--accent-bottom) 100%
+    );
+    box-shadow: 0 4px 12px var(--accent-shadow);
 }
 
 @media (max-width: 899px) {
     #mt .acts {
         position: sticky;
         bottom: 0;
-        background: #fff;
+        background: var(--surface-card);
         padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
         border-top: 1px solid var(--bd);
     }
@@ -490,10 +680,13 @@
 
 #mt .ct {
     margin: 12px 0 0;
-    padding: 12px;
+    padding: 12px 14px;
     background: var(--s1);
-    border-radius: 8px;
-    font-size: 0.95rem;
+    border: 1px solid var(--bd);
+    border-radius: var(--border-radius-md);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
 }
 
 
@@ -502,18 +695,21 @@
    ========================================================================== */
 
 #toast {
-    font-weight: 400;
+    font-weight: 600;
+    font-size: 0.92rem;
     position: fixed;
     left: 50%;
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     background: #2b1a14;
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 8px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-lg);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease;
     z-index: 2000;
     max-width: 90vw;
 }
@@ -526,8 +722,39 @@ html.ico-lock {
     overflow: hidden;
 }
 
+
+/* ==========================================================================
+   Animação de Entrada e Responsividade
+   ========================================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
-    #toast {
+    #toast,
+    .reveal {
+        opacity: 1;
+        transform: none;
         transition: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .ico-main {
+        padding: 1.25rem 0.9rem 0.5rem;
+    }
+
+    .apresentacao {
+        padding: 1.75rem 1.25rem 1.5rem;
     }
 }

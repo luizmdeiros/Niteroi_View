@@ -7,17 +7,22 @@
     <title>Iconografia - Geo-História Niterói</title>
     <link href="css/main.css" rel="stylesheet" type="text/css">
     <link href="css/pages/iconografia.css" rel="stylesheet" type="text/css">
+    <script src="js/menu.js"></script>
 </head>
 <body>
+<script src="js/theme.js"></script>
 <div class="container">
-  <header> <a href="index.html">
-    <div>
-      <h4 class="logo">
-        Geo-História Niterói
-      </h4>
-    </div>
+  <header>
+    <a href="index.html">
+      <div>
+        <h4 class="logo">Geo-História Niterói</h4>
+      </div>
     </a>
     <nav>
+      <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+      </button>
       <div class="hamburger">
         <span></span>
         <span></span>
@@ -33,79 +38,124 @@
     </nav>
   </header>
 
-  <section class="ico" id="acervo">
-    <div class="ico-bar">
-      <input id="q" type="search" placeholder="Buscar por nome, período ou tema" aria-label="Buscar no acervo">
-      <button id="fb" class="ico-fbtn" aria-expanded="false">Filtros</button>
-    </div>
-    <div class="ico-lay">
-      <aside class="ico-fp" id="fp">
-        <fieldset><legend>Tipo</legend><div class="ico-chips" id="c-tipo"></div></fieldset>
-        <fieldset><legend>Tema</legend><div class="ico-chips" id="c-tema"></div></fieldset>
-        <fieldset><legend>Período</legend><div class="ico-chips" id="c-per"></div></fieldset>
-        <button id="clr" hidden>Limpar filtros</button>
-      </aside>
-      <div>
-        <div class="ico-sort">
-          <p class="ico-cnt" id="cnt" aria-live="polite">Carregando acervo...</p>
-          <label>Ordenar por
-            <select id="ord">
-              <option value="data-asc">Data: mais antigos primeiro</option>
-              <option value="data-desc">Data: mais recentes primeiro</option>
-              <option value="az">Título: A–Z</option>
-              <option value="za">Título: Z–A</option>
-            </select>
-          </label>
-        </div>
-        <div class="ico-grid" id="grid"></div>
+  <main class="ico-main">
+    <!-- Apresentação do Acervo -->
+    <section class="apresentacao reveal is-visible" id="apresentacao">
+      <div class="apresentacao-content">
+        <span class="ico-badge">Acervo Cartográfico e Iconográfico · Niterói</span>
+        <h1>Iconografia Histórica</h1>
+        <p>
+          Explore plantas urbanas, cartas topográficas, fotografias, gravuras e registros documentais que retratam a transformação da paisagem e do espaço construído de Niterói ao longo dos séculos. Filtre por tipo, tema ou período e abra cada item para consulta detalhada, zoom e referência bibliográfica.
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Catálogo Interativo -->
+    <section class="ico reveal is-visible" id="acervo">
+      <div class="ico-bar">
+        <input id="q" type="search" placeholder="Buscar por nome, período ou tema..." aria-label="Buscar no acervo">
+        <button id="fb" type="button" class="ico-fbtn" aria-expanded="false">Filtros</button>
+      </div>
+      <div class="ico-lay">
+        <aside class="ico-fp" id="fp">
+          <fieldset><legend>Tipo</legend><div class="ico-chips" id="c-tipo"></div></fieldset>
+          <fieldset><legend>Tema</legend><div class="ico-chips" id="c-tema"></div></fieldset>
+          <fieldset><legend>Período</legend><div class="ico-chips" id="c-per"></div></fieldset>
+          <button id="clr" type="button" hidden>Limpar filtros</button>
+        </aside>
+        <div>
+          <div class="ico-sort">
+            <p class="ico-cnt" id="cnt" aria-live="polite">Carregando acervo...</p>
+            <label for="ord">Ordenar por
+              <select id="ord">
+                <option value="data-asc">Data: mais antigos primeiro</option>
+                <option value="data-desc">Data: mais recentes primeiro</option>
+                <option value="az">Título: A–Z</option>
+                <option value="za">Título: Z–A</option>
+              </select>
+            </label>
+          </div>
+          <div class="ico-grid" id="grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <dialog id="dlg" class="ico-dlg" aria-labelledby="dt">
-    <div class="dh"><button id="bk">Voltar</button><span class="sp" id="pos"></span><button id="pv" aria-label="Item anterior">‹</button><button id="nx" aria-label="Próximo item">›</button></div>
+    <div class="dh">
+      <button id="bk" type="button">Voltar</button>
+      <span class="sp" id="pos"></span>
+      <button id="pv" type="button" aria-label="Item anterior">‹</button>
+      <button id="nx" type="button" aria-label="Próximo item">›</button>
+    </div>
     <div class="dbody">
-      <div class="vp"><div id="vw"><div id="vi"></div></div>
-        <div class="zc"><button id="zi" aria-label="Aumentar zoom">+</button><button id="zo" aria-label="Diminuir zoom">−</button><button id="zr" aria-label="Redefinir zoom">1:1</button></div></div>
+      <div class="vp">
+        <div id="vw"><div id="vi"></div></div>
+        <div class="zc">
+          <button id="zi" type="button" aria-label="Aumentar zoom">+</button>
+          <button id="zo" type="button" aria-label="Diminuir zoom">−</button>
+          <button id="zr" type="button" aria-label="Redefinir zoom">1:1</button>
+        </div>
+      </div>
       <div id="mt"></div>
     </div>
   </dialog>
   <div id="toast" role="status"></div>
 
-  <section class="footer_banner" id="contact">
-    <h2 class="hidden">Footer Banner Section </h2>
+  <!-- Footer Section -->
+  <footer class="footer_banner" id="contact">
+    <h2 class="hidden">Apoio Institucional</h2>
     <p class="hero_header">APOIO</p>
-
-    <div style="text-align: center;">
-    <a href="https://www.niteroi.rj.gov.br/"><img src="images/Niteroi.png" hspace="15" vspace="25"></a>
-    <a href="https://www.pdpa.niteroi.rj.gov.br/"><img src="images/logo-PDPA.png" hspace="15" vspace="25"></a>
-    <a href="https://www.somosfec.org.br/"><img src="images/logo-fec.png" hspace="15" vspace="25"></a>
-    <a href="https://www.uff.br/"><img src="images/logo-uff.png" hspace="15" vspace="25"></a>
-    <a href="https://www.geociencias.uff.br/"><img src="images/logo_geociencias.png" hspace="15" vspace="25"></a>
-    <a href="https://www.next.uff.br/"><img src="images/logo_next.png" hspace="15" vspace="25"></a>
+    <div class="footer-logos">
+      <a href="https://www.niteroi.rj.gov.br/" target="_blank" rel="noopener"><img src="images/Niteroi.png" alt="Prefeitura Municipal de Niterói"></a>
+      <a href="https://www.pdpa.niteroi.rj.gov.br/" target="_blank" rel="noopener"><img src="images/logo-PDPA.png" alt="PDPA Niterói"></a>
+      <a href="https://www.somosfec.org.br/" target="_blank" rel="noopener"><img src="images/logo-fec.png" alt="FEC - Fundação Euclides da Cunha"></a>
+      <a href="https://www.uff.br/" target="_blank" rel="noopener"><img src="images/logo-uff.png" alt="Universidade Federal Fluminense"></a>
+      <a href="https://www.geociencias.uff.br/" target="_blank" rel="noopener"><img src="images/logo_geociencias.png" alt="Instituto de Geociências UFF"></a>
+      <a href="https://www.next.uff.br/" target="_blank" rel="noopener"><img src="images/logo_next.png" alt="NEXT UFF"></a>
+      <a href="https://www.faperj.br/" target="_blank" rel="noopener"><img src="images/logo_faperj_vinho_completo.png" alt="FAPERJ"></a>
     </div>
+  </footer>
 
-  </section>
-  <div class="copyright">&copy; Copyright 2025. UFF - Todos os direitos reservados.<br>
-  </div>
+  <!-- Copyrights Section -->
+  <div class="copyright">&copy; Copyright 2026. UFF - Todos os direitos reservados.</div>
 </div>
+
 <script src="data/catalogo.js"></script>
 <script src="js/iconografia.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('header nav ul');
+
     if (hamburger && navMenu) {
       hamburger.addEventListener('click', function() {
         this.classList.toggle('open');
         navMenu.classList.toggle('show');
       });
+
       document.querySelectorAll('nav ul li a').forEach(link => {
         link.addEventListener('click', function() {
           hamburger.classList.remove('open');
           navMenu.classList.remove('show');
         });
       });
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
     }
   });
 </script>

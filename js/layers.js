@@ -120,7 +120,7 @@ class LayerManager {
 
     // Mini linha do tempo (quando há mapas datados entre 1820 e 2020)
     const minYear = 1820;
-    const maxYear = 2020;
+    const maxYear = 2025;
     const itensDatados = tabAtual.items
         .map((it) => ({ item: it, cat: this.getCatalogoItem(it) }))
         .map(({ item, cat }) => ({
@@ -277,7 +277,7 @@ class LayerManager {
 
     const timelineEl = document.getElementById('timeline');
     const tlMin = timelineEl ? parseInt(timelineEl.min, 10) || 1820 : 1820;
-    const tlMax = timelineEl ? parseInt(timelineEl.max, 10) || 2020 : 2020;
+    const tlMax = timelineEl ? parseInt(timelineEl.max, 10) || 2025 : 2025;
     const mostrarTimeline =
         ativo && Boolean(timelineEl) && typeof ano === 'number' && ano >= tlMin && ano <= tlMax;
 

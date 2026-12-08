@@ -1,79 +1,411 @@
-/* Index Page Specific Styles */
+/* Index Page Specific Styles (Tema Claro & Escuro) */
 
-/* This file is reserved for styles specific to the index.html page */
-/* Currently, the index page uses only the base layout and components */
-
-/* Future index-specific styles can be added here */
-
-/* Seção Equipe - Garantir que o flex funcione corretamente */
-.equipe div[style*="display: flex"] {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 2rem !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
+.home-main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 0.5rem;
+  box-sizing: border-box;
 }
 
-.equipe div[style*="flex:1"] {
-  flex: 1 !important;
-  min-width: 220px !important;
-  max-width: 300px !important;
-  text-align: center !important;
+/* =========================================================
+   1. HERO EDITORIAL
+   ========================================================= */
+.hero-atlas {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-warm);
+  border-top: 4px solid var(--primary-color);
+  border-radius: var(--border-radius-xl);
+  padding: 2.8rem 2.2rem 2.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-lg);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Seção Apoio - Corrigir layout dos logos */
-.footer_banner div[style*="text-align: center"] img {
-  display: inline-block !important;
-  margin: 25px 15px !important;
-  vertical-align: middle;
+.hero-atlas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238a3d28' stroke-width='0.7' stroke-opacity='0.28'%3E%3Cpath d='M0 40 Q 40 25, 80 40 T 160 40'/%3E%3Cpath d='M0 80 Q 40 65, 80 80 T 160 80'/%3E%3Cpath d='M0 120 Q 40 105, 80 120 T 160 120'/%3E%3Cline x1='80' y1='0' x2='80' y2='160' stroke-dasharray='3 4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Garantir que links dos logos fiquem inline */
-.footer_banner div[style*="text-align: center"] a {
-  display: inline-block;
-  margin: 0;
-}
-
-/* Seção Equipe - Corrigir alinhamento flex */
-.footer_banner .hero_header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
   text-align: center;
 }
 
-.footer_banner .hero_header h4 {
-  margin-bottom: var(--spacing-md);
+.hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border-soft);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 1rem;
 }
 
-.footer_banner .hero_header p {
+.hero-title {
+  color: var(--primary-color);
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin: 0 0 1.15rem 0;
+  line-height: 1.2;
+}
+
+.hero-lead {
+  font-size: 1.07rem;
+  line-height: 1.72;
+  color: var(--text-primary);
+  text-align: left;
+  margin: 0 auto 1.5rem;
+}
+
+.hero-quote {
+  position: relative;
+  max-width: 660px;
+  margin: 1.5rem auto 2rem;
+  padding: 0.95rem 1.25rem;
+  text-align: left;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+}
+
+.hero-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Botões em Gota do Hero */
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: var(--spacing-sm);
+  justify-content: center;
+  gap: 14px;
 }
 
-/* Seção Apoio - Layout inline dos logos */
-.footer_banner .hero_header p img {
-  display: inline-block;
-  margin: 5px 10px;
-  vertical-align: middle;
+.btn-droplet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0.82rem 1.85rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease;
 }
 
-/* Corrigir bordas brancas laterais do footer */
-.footer_banner {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  padding-left: var(--spacing-md);
-  padding-right: var(--spacing-md);
-  box-sizing: border-box;
+.btn-droplet svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
-.copyright {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  padding-left: var(--spacing-md);
-  padding-right: var(--spacing-md);
-  box-sizing: border-box;
+.btn-droplet-primary {
+  color: #ffffff;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    var(--accent-top) 0%,
+    var(--accent-bottom) 100%
+  );
+  box-shadow:
+    0 7px 18px var(--accent-shadow),
+    inset 0 2px 3px rgba(255, 255, 255, 0.32),
+    inset 0 -2px 5px rgba(20, 6, 3, 0.34);
+}
+
+.btn-droplet-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 10px 24px var(--accent-shadow),
+    inset 0 2px 4px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 5px rgba(20, 6, 3, 0.36);
+}
+
+.btn-droplet-secondary {
+  color: var(--drop-neutral-text);
+  border: 1px solid var(--border-color);
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    var(--drop-neutral-top) 0%,
+    var(--drop-neutral-bottom) 100%
+  );
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.btn-droplet-secondary:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: var(--primary-color);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.14);
+}
+
+.btn-droplet:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* =========================================================
+   2. GRADE DE RECURSOS DO ATLAS (4 CARTÕES)
+   ========================================================= */
+.atlas-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 1.75rem;
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 1.15rem 1.15rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--border-radius-lg);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.2s ease,
+    background-color 0.25s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-md);
+}
+
+.highlight-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--primary-color);
+}
+
+.highlight-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.highlight-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   3. SEÇÕES EDITORIAL E EQUIPE
+   ========================================================= */
+.home-card-section {
+  background: var(--surface-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--border-radius-xl);
+  padding: 2.2rem 2.2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-lg);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.section-heading {
+  position: relative;
+  color: var(--primary-color);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--border-divider);
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 68px;
+  height: 2px;
+  background-color: var(--primary-color);
+}
+
+.sobre-body p {
+  font-size: 1.03rem;
+  line-height: 1.72;
+  color: var(--text-primary);
+  text-align: left;
+  margin: 0 0 1.1rem 0;
+}
+
+.sobre-body p:last-child {
+  margin-bottom: 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface-soft);
+  border-left: 3px solid var(--primary-color);
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  color: var(--text-secondary);
+}
+
+/* Equipe */
+.equipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.membro-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--border-radius-lg);
+  padding: 1.6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    background-color 0.25s ease;
+}
+
+.membro-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.membro-foto {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  border: 3px solid var(--surface-card);
+  box-shadow:
+    0 0 0 2px var(--primary-color),
+    0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.membro-cargo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin: 0 0 0.55rem 0;
+}
+
+.membro-nome {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.85rem 0;
+  text-align: center;
+}
+
+.membro-bio {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  text-align: left;
+  margin: 0;
+}
+
+/* =========================================================
+   4. ANIMAÇÃO DE ENTRADA AO ROLAR (SCROLL REVEAL)
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   5. RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 900px) {
+  .atlas-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .home-main {
+    padding: 1.25rem 0.9rem 0.5rem;
+  }
+
+  .hero-atlas {
+    padding: 2rem 1.25rem 1.85rem;
+  }
+
+  .home-card-section {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .equipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .atlas-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-droplet {
+    width: 100%;
+  }
 }

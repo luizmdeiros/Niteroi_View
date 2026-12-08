@@ -25,7 +25,7 @@
   color: #6b3a2c;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* O hover só vale para mouse: em telas de toque (e na emulação mobile do
@@ -113,6 +113,68 @@
 #context-card.collapsed #context-card-toggle:active {
   background: #6b3a2c;
   border-color: #6b3a2c;
+}
+
+/* =========================================================
+   TEMA ESCURO — CARD EXPANDIDO E BOTÃO RECOLHIDO
+   ========================================================= */
+[data-theme="dark"] #context-card {
+  background: rgba(24, 20, 18, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f2ede8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] #context-card-toggle {
+  color: #f2ede8;
+  border-bottom-color: #38302a;
+}
+
+[data-theme="dark"] #context-card-toggle .context-toggle-icon,
+[data-theme="dark"] #context-card-toggle .context-toggle-chevron {
+  fill: #e8957b;
+}
+
+/* Mantém o contêiner externo transparente quando recolhido no tema escuro */
+[data-theme="dark"] #context-card.collapsed {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Botão circular "i" recolhido no tema escuro */
+[data-theme="dark"] #context-card.collapsed #context-card-toggle {
+  background: rgba(26, 22, 19, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e8957b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] #context-card-toggle:hover {
+    color: #f4c6b6;
+  }
+
+  [data-theme="dark"] #context-card.collapsed #context-card-toggle:hover {
+    background: #9c462e;
+    border-color: #b8563b;
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] #context-card.collapsed #context-card-toggle:hover .context-toggle-icon {
+    fill: #ffffff;
+  }
+}
+
+[data-theme="dark"] #context-card.collapsed #context-card-toggle:active {
+  background: #732a0f;
+  border-color: #8a3d28;
+}
+
+@supports (corner-shape: squircle) {
+  #context-card:not(.collapsed) {
+    corner-shape: squircle;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

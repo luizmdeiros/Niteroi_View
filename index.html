@@ -6,20 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Geo-História Niterói</title>
     <link href="css/main.css" rel="stylesheet" type="text/css">
+    <script src="js/menu.js"></script>
 </head>
 <body>
-<!-- Main Container -->
-<div class="container"> 
+  <script src="js/theme.js"></script>
+<div class="container">
   <!-- Navigation -->
-  <header> <a href="index.html">
-    <div>
-      <h4 class="logo">
-        Geo-História Niterói
-		</h4>
-    </div>
-    
+  <header>
+    <a href="index.html">
+      <div>
+        <h4 class="logo">Geo-História Niterói</h4>
+      </div>
     </a>
     <nav>
+      <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+</button>
       <div class="hamburger">
         <span></span>
         <span></span>
@@ -34,110 +37,135 @@
       </ul>
     </nav>
   </header>
-  <!-- Apresentação Acadêmica -->
-  <section class="apresentacao" id="apresentacao" style="background: #f5f6fa; padding: 2.5rem 1.5rem 2rem 1.5rem; border-radius: 12px; margin: 2.5rem 0 1.5rem 0; box-shadow: 0 2px 12px rgba(0,0,0,0.05);">
-    <h2 style="color: #1b3a4b; font-size: 2rem; margin-bottom: 1rem; text-align: center;">Geo-História Niterói</h2>
-    <p style="max-width:800px; margin:0 auto 1.2rem auto; font-size:1.12rem; color:#222; text-align:justify;">
-      O <strong>Geo-História Niterói</strong> é um atlas digital interativo voltado à pesquisa e à divulgação científica, apresentando as grandes transformações urbanas do município de Niterói. Desenvolvido em parceria entre a <strong>Universidade Federal Fluminense</strong> e a <strong>Prefeitura Municipal de Niterói</strong> no âmbito do Programa de Desenvolvimento de Projetos Aplicados – PDPA, este portal busca integrar dados históricos, cartográficos e geográficos para promover o estudo e a valorização da memória urbana da cidade.
-    </p>
-    <blockquote style="font-style:italic; color:#446; border-left: 4px solid #1b3a4b; margin:1.2rem 0; padding-left:1rem; max-width:700px; margin-left:auto; margin-right:auto;">
-      “A cidade é um texto, e cabe ao historiador aprender a lê-la.”<br>
-      <span style="font-size:0.98rem; color:#555;">— Jacques Le Goff</span>
-    </blockquote>
-    <p style="text-align:center; margin-top:2.2rem;">
-      <a href="WebMap.html" style="background:#1b3a4b; color:#fff; padding:0.8rem 2.2rem; border-radius:30px; font-size:1.1rem; text-decoration:none; font-weight:500; transition:background 0.2s;">Acessar o Mapa Interativo</a>
-    </p>
-  </section>
-  <!-- Sobre o Projeto -->
-  <section class="sobre" id="about" style="background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.04); padding:2rem 1.5rem 1.2rem 1.5rem; max-width:850px; margin:2.5rem auto;">
-    <h2 style="color:#1b3a4b; font-size:1.4rem; margin-bottom:1rem;">Sobre o Projeto</h2>
-    <p style="font-size:1.06rem; color:#222; text-align:justify;">
-      O Geo-História Niterói é um atlas digital, interativo, que apresenta ao público as grandes transformações ocorridas no município de Niterói, uma área de 129.375 quilômetros quadrados na sua delimitação atual, separada da cidade do Rio de Janeiro pela Baia de Guanabara, e tendo por vizinhos Maricá e São Gonçalo. Esta iniciativa teve por base o projeto de pesquisa “Niterói: A água, a cidade e a montanha”, desenvolvido a partir do convênio entre a Prefeitura Municipal de Niterói e a Universidade Federal Fluminense no âmbito do Programa de Desenvolvimento de Projetos Aplicados - PDPA.
-    </p>
-    <p style="font-size:1.06rem; color:#222; text-align:justify;">
-      Produto pioneiro em Niterói, a geolocalização da evolução histórico geográfica do município, permite ao leitor  observar a cidade, desde o sítio da Praia Grande, crescido em vila, com a junção das povoações de São Domingos e Praia Grande no século XIX, até o momento atual.
-    </p>
-    <p style="font-size:1.06rem; color:#222; text-align:justify;">
-      Ao usuário, a visualização das paisagens de outrora, retocadas pelos “olhos da mente”: leitos de rios que já não correm, velhos manguezais hoje aterrados, o ir e vir dos sucessivos arruamentos e edificações. Muito mais o subjetivo, do que a reconstituição exata. Ainda sim a experiência de viver o passado, mesmo que esse seja um país estrangeiro como quis David Lowenthal.
-    </p>
-  </section>
-  <!-- Equipe e Coordenação -->
-  <section class="equipe" id="equipe" style="background:#f8f9fa; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.03); padding:1.5rem 1.5rem 1.2rem 1.5rem; max-width:850px; margin:2.5rem auto;">
-    <h2 style="color:#1b3a4b; font-size:1.3rem; margin-bottom:1rem;">Coordenação e Equipe</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; justify-content: center;">
-      <div style="flex:1; min-width:220px; max-width:300px; text-align:center;">
-        <img src="images/coordenadora.gif" alt="Foto da Coordenadora" style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1rem; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
-        <h3 style="margin:0 0 0.5rem 0; font-size:1.08rem; color:#1b3a4b;">Coordenação Geral</h3>
-        <p style="font-weight:bold; margin-bottom:0.5rem;">Profª Drª Cristina Pessanha Mary</p>
-        <p style="font-size:0.97rem; color:#222; text-align:justify; line-height:1.5;">
-          Formada em Geografia (bacharelado e licenciatura) pela Universidade Federal Fluminense (1981/82), mestre em Planejamento Urbano e Regional (1988) e doutora em História Social (2006) pela Universidade Federal do Rio de Janeiro. Professora Associada IV do Departamento de Geografia, chefe do Departamento de Geografia, credenciada junto ao Programa de Pós-Graduação em Geografia da UFF orientando alunos de mestrado e doutorado sobre as instituições de Geografia, e a Geografia Histórica. Coordena o Projeto de pesquisa "Niterói, Atlas Geohistórico Digital". É pesquisadora dos grupos certificados pelo CNPQ, "Geografia Brasileira: História e Política" (UERJ) e "LabCECA, Ombudsman da Cidade" (UFF). Principais campos de pesquisa: Historiografia da Geografia no Brasil, com ênfase nas instituições de cunho cultural, científico ou de ensino e a Geografia Histórica.
+
+  <main class="home-main">
+    <!-- Apresentação Acadêmica (Hero) -->
+    <section class="hero-atlas reveal is-visible" id="apresentacao">
+      <div class="hero-content">
+        <span class="hero-badge">Atlas Digital Interativo</span>
+        <h1 class="hero-title">Geo-História Niterói</h1>
+        <p class="hero-lead">
+          O <strong>Geo-História Niterói</strong> é um atlas digital interativo voltado à pesquisa e à divulgação científica, apresentando as grandes transformações urbanas do município de Niterói. Desenvolvido em parceria entre a <strong>Universidade Federal Fluminense</strong> e a <strong>Prefeitura Municipal de Niterói</strong> no âmbito do Programa de Desenvolvimento de Projetos Aplicados – PDPA, este portal busca integrar dados históricos, cartográficos e geográficos para promover o estudo e a valorização da memória urbana da cidade.
+        </p>
+        <blockquote class="hero-quote">
+          “A cidade é um texto, e cabe ao historiador aprender a lê-la.”
+          <cite>— Jacques Le Goff</cite>
+        </blockquote>
+        <div class="hero-actions">
+          <a href="WebMap.html" class="btn-droplet btn-droplet-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+            Acessar o Mapa Interativo
+          </a>
+          <a href="iconografia.html" class="btn-droplet btn-droplet-secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            Explorar Iconografia
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destaques da Plataforma -->
+    <section class="atlas-highlights reveal" aria-label="Recursos do Atlas">
+      <a href="WebMap.html" class="highlight-card">
+        <span class="highlight-tag">1820 – 2025</span>
+        <h3>Linha do Tempo</h3>
+        <p>Acompanhe dois séculos de evolução da malha urbana, dados demográficos, prefeitos e fatos históricos.</p>
+      </a>
+      <a href="WebMap.html" class="highlight-card">
+        <span class="highlight-tag">1833 – 1947</span>
+        <h3>Mapas Antigos</h3>
+        <p>Sobreponha plantas e cartas históricas georreferenciadas com controle de opacidade e ficha catalográfica.</p>
+      </a>
+      <a href="WebMap.html" class="highlight-card">
+        <span class="highlight-tag">Território</span>
+        <h3>Ruas e Edifícios</h3>
+        <p>Consulte a abertura de logradouros, nomes antigos, edifícios históricos e antigos contornos da baía.</p>
+      </a>
+      <a href="iconografia.html" class="highlight-card">
+        <span class="highlight-tag">Acervo</span>
+        <h3>Iconografia</h3>
+        <p>Navegue por registros cartográficos e iconográficos catalogados em instituições arquivísticas.</p>
+      </a>
+    </section>
+
+    <!-- Sobre o Projeto -->
+    <section class="home-card-section reveal" id="about">
+      <h2 class="section-heading">Sobre o Projeto</h2>
+      <div class="sobre-body">
+        <p>
+          O Geo-História Niterói é um atlas digital, interativo, que apresenta ao público as grandes transformações ocorridas no município de Niterói, uma área de 129,375 quilômetros quadrados na sua delimitação atual, separada da cidade do Rio de Janeiro pela Baía de Guanabara, e tendo por vizinhos Maricá e São Gonçalo. Esta iniciativa teve por base o projeto de pesquisa “Niterói: A água, a cidade e a montanha”, desenvolvido a partir do convênio entre a Prefeitura Municipal de Niterói e a Universidade Federal Fluminense no âmbito do Programa de Desenvolvimento de Projetos Aplicados - PDPA.
+        </p>
+        <p>
+          Produto pioneiro em Niterói, a geolocalização da evolução histórico-geográfica do município permite ao leitor observar a cidade, desde o sítio da Praia Grande, crescido em vila, com a junção das povoações de São Domingos e Praia Grande no século XIX, até o momento atual.
+        </p>
+        <p>
+          Ao usuário, a visualização das paisagens de outrora, retocadas pelos “olhos da mente”: leitos de rios que já não correm, velhos manguezais hoje aterrados, o ir e vir dos sucessivos arruamentos e edificações. Muito mais o subjetivo do que a reconstituição exata — ainda assim a experiência de viver o passado, mesmo que esse seja um país estrangeiro como quis David Lowenthal.
         </p>
       </div>
-      <div style="flex:1; min-width:220px; max-width:300px; text-align:center;">
-        <img src="images/Bolsista.jpeg" alt="Foto de Luiz Medeiros" style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1rem; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
-        <h3 style="margin:0 0 0.5rem 0; font-size:1.08rem; color:#1b3a4b;">Pesquisa e Desenvolvimento Web</h3>
-        <p style="font-weight:bold; margin-bottom:0.5rem;">Luiz Ricardo T. Medeiros Vieira</p>
-        <p style="font-size:0.97rem; color:#222; text-align:justify; line-height:1.5;">
-          Graduando em Geografia pela Universidade Federal Fluminense (ingresso em 2020.1), com atuação em projetos de pesquisa voltados à Geo-história municipal de Niterói e ao desenvolvimento de Web Atlas digitais. Participou do projeto PDPA “A água, a cidade e a montanha” e atualmente integra o projeto FAPERJ “Atlas geo-histórico de Niterói”. Tem interesse nas áreas de Geografia Urbana, Cartografia, Geotecnologias e História Regional. Desenvolve atividades de pesquisa e extensão com ênfase na articulação entre território, memória e representação espacial.
-        </p>
+    </section>
+
+    <!-- Equipe e Coordenação -->
+    <section class="home-card-section reveal" id="equipe">
+      <h2 class="section-heading">Coordenação e Equipe</h2>
+      <div class="equipe-grid">
+        <article class="membro-card">
+          <img src="images/coordenadora.gif" alt="Profª Drª Cristina Pessanha Mary" class="membro-foto">
+          <h3 class="membro-cargo">Coordenação Geral</h3>
+          <p class="membro-nome">Profª Drª Cristina Pessanha Mary</p>
+          <p class="membro-bio">
+            Formada em Geografia (bacharelado e licenciatura) pela Universidade Federal Fluminense (1981/82), mestre em Planejamento Urbano e Regional (1988) e doutora em História Social (2006) pela Universidade Federal do Rio de Janeiro. Professora Associada IV do Departamento de Geografia, chefe do Departamento de Geografia, credenciada junto ao Programa de Pós-Graduação em Geografia da UFF orientando alunos de mestrado e doutorado sobre as instituições de Geografia, e a Geografia Histórica. Coordena o Projeto de pesquisa "Niterói, Atlas Geohistórico Digital". É pesquisadora dos grupos certificados pelo CNPQ, "Geografia Brasileira: História e Política" (UERJ) e "LabCECA, Ombudsman da Cidade" (UFF). Principais campos de pesquisa: Historiografia da Geografia no Brasil, com ênfase nas instituições de cunho cultural, científico ou de ensino e a Geografia Histórica.
+          </p>
+        </article>
+
+        <article class="membro-card">
+          <img src="images/Bolsista.jpeg" alt="Luiz Ricardo T. Medeiros Vieira" class="membro-foto">
+          <h3 class="membro-cargo">Pesquisa e Desenvolvimento Web</h3>
+          <p class="membro-nome">Luiz Ricardo T. Medeiros Vieira</p>
+          <p class="membro-bio">
+            Graduando em Geografia pela Universidade Federal Fluminense (ingresso em 2020.1), com atuação em projetos de pesquisa voltados à Geo-história municipal de Niterói e ao desenvolvimento de Web Atlas digitais. Participou do projeto PDPA “A água, a cidade e a montanha” e atualmente integra o projeto FAPERJ “Atlas geo-histórico de Niterói”. Tem interesse nas áreas de Geografia Urbana, Cartografia, Geotecnologias e História Regional. Desenvolve atividades de pesquisa e extensão com ênfase na articulação entre território, memória e representação espacial.
+          </p>
+        </article>
       </div>
-    </div>
-  </section>
-  <!-- Referências e Fontes
-  <section class="referencias" id="referencias" style="background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.04); padding:1.5rem 1.5rem 1.2rem 1.5rem; max-width:850px; margin:2.5rem auto;">
-    <h2 style="color:#1b3a4b; font-size:1.2rem; margin-bottom:1rem;">Referências e Fontes</h2>
-    <ul style="font-size:0.99rem; color:#222; max-width:700px; margin:0 auto;">
-      <li>Documentação cartográfica histórica do Arquivo Público de Niterói</li>
-      <li>Levantamentos do projeto “Niterói: A água, a cidade e a montanha” (PDPA/UFF)</li>
-      <li>Base de dados geográficos municipais</li>
-      <li>Bibliografia científica sobre história urbana e cartografia do Rio de Janeiro</li>
-      <li><em>Outras fontes a serem adicionadas conforme evolução do projeto</em></li>
-    </ul>
-  </section> -->
+    </section>
+  </main>
+
   <!-- Footer Section -->
-  <section class="footer_banner" id="contact">
-    <h2 class="hidden">Footer Banner Section </h2>
+  <footer class="footer_banner" id="contact">
+    <h2 class="hidden">Apoio Institucional</h2>
     <p class="hero_header">APOIO</p>
-
-    <div style="text-align: center;">
-    <a href="https://www.niteroi.rj.gov.br/"><img src="images/Niteroi.png"></a>
-    <a href="https://www.pdpa.niteroi.rj.gov.br/"><img src="images/logo-PDPA.png"></a>
-    <a href="https://www.somosfec.org.br/"><img src="images/logo-fec.png"></a>
-    <a href="https://www.uff.br/"><img src="images/logo-uff.png"></a>
-    <a href="https://www.geociencias.uff.br/"><img src="images/logo_geociencias.png"></a>
-    <a href="https://www.next.uff.br/"><img src="images/logo_next.png"></a>
-    <a href="https://www.faperj.br/"></a><img src="images/logo_faperj_vinho_completo.png"></a>
+    <div class="footer-logos">
+      <a href="https://www.niteroi.rj.gov.br/" target="_blank" rel="noopener"><img src="images/Niteroi.png" alt="Prefeitura Municipal de Niterói"></a>
+      <a href="https://www.pdpa.niteroi.rj.gov.br/" target="_blank" rel="noopener"><img src="images/logo-PDPA.png" alt="PDPA Niterói"></a>
+      <a href="https://www.somosfec.org.br/" target="_blank" rel="noopener"><img src="images/logo-fec.png" alt="FEC - Fundação Euclides da Cunha"></a>
+      <a href="https://www.uff.br/" target="_blank" rel="noopener"><img src="images/logo-uff.png" alt="Universidade Federal Fluminense"></a>
+      <a href="https://www.geociencias.uff.br/" target="_blank" rel="noopener"><img src="images/logo_geociencias.png" alt="Instituto de Geociências UFF"></a>
+      <a href="https://www.next.uff.br/" target="_blank" rel="noopener"><img src="images/logo_next.png" alt="NEXT UFF"></a>
+      <a href="https://www.faperj.br/" target="_blank" rel="noopener"><img src="images/logo_faperj_vinho_completo.png" alt="FAPERJ"></a>
     </div>
+  </footer>
 
-  </section>
   <!-- Copyrights Section -->
-  <div class="copyright">&copy; Copyright 2026. UFF - Todos os direitos reservados.<br>
-  </div>
+  <div class="copyright">&copy; Copyright 2026. UFF - Todos os direitos reservados.</div>
 </div>
 <!-- Main Container Ends -->
+
 <script>
-  // Hamburger menu toggle - improved implementation
-  document.addEventListener('DOMContentLoaded', function() {
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('header nav ul');
-    
-    if (hamburger && navMenu) {
-      hamburger.addEventListener('click', function() {
-        console.log('Hamburger clicked');
-        this.classList.toggle('open');
-        navMenu.classList.toggle('show');
-      });
-      
-      // Close menu when clicking on a link
-      const navLinks = document.querySelectorAll('nav ul li a');
-      navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-          hamburger.classList.remove('open');
-          navMenu.classList.remove('show');
+  document.addEventListener('DOMContentLoaded', function () {
+    // Animação suave de entrada ao rolar
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
         });
-      });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => observer.observe(el));
     } else {
-      console.error('Hamburger menu elements not found');
+      revealEls.forEach(el => el.classList.add('is-visible'));
     }
   });
 </script>

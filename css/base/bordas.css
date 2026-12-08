@@ -1,0 +1,83 @@
+/* =========================================================
+   ACABAMENTO SQUIRCLE (CURVA CONTÍNUA ESTILO APPLE)
+   ========================================================= */
+@supports (corner-shape: squircle) {
+  /* Cartões e seções editoriais (Home, Sobre, Referências, Iconografia, Contato) */
+  .hero-atlas,
+  .highlight-card,
+  .home-card-section,
+  .membro-card,
+  .apresentacao,
+  .secao-sobre,
+  .membro-equipe,
+  .sobre-imagem img,
+  .secao-referencias,
+  .item-referencia,
+  .ref-icon,
+  .ico-sort,
+  .ico-fp,
+  .ico .card,
+  .ico-dlg,
+  .ico-dlg .vp,
+  .apresentacao-contato,
+  .secao-contato,
+  .contato-card,
+  .mapa-container,
+  .como-chegar-box,
+  .rede-social-card,
+  .footer-logos a {
+    corner-shape: squircle;
+  }
+
+  /* Componentes flutuantes e painéis do WebMap */
+  #timeline-container,
+  #timeline-layers-panel,
+  .ma-panel,
+  .ma-fic,
+  .ma-year,
+  .ma-btn-extent,
+  .context-card,
+  .ol-popup,
+  .ol-zoom,
+  .search-container,
+  .search-results {
+    corner-shape: squircle;
+  }
+
+  /* Inputs, caixas de citação e listas com borda */
+  .hero-quote,
+  .apresentacao blockquote,
+  .sobre-body p:last-child,
+  .lista-metodologia li,
+  .lista-futuro li,
+  .ref-lista li,
+  .agradecimentos li,
+  .ico input,
+  .ico-sort select,
+  .form-group input,
+  .form-group textarea {
+    corner-shape: squircle;
+  }
+
+  /* Botões principais em gota e botões de ação (Squircle estilo Apple) */
+  .btn-droplet,
+  .btn-enviar,
+  .btn-limpar {
+    border-radius: 16px;
+    corner-shape: squircle;
+  }
+
+  /* Botões compactos, chips, controles de formulário, modal e mapa */
+  .ref-link a,
+  .ico button,
+  .ico .chip,
+  .ico .tag,
+  .ico-dlg button,
+  .theme-toggle-btn,
+  .timeline-btn,
+  .ol-zoom button,
+  .search-button {
+    border-radius: 12px;
+    corner-shape: squircle;
+  }
+}

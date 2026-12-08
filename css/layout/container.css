@@ -1,13 +1,83 @@
-/* Container Layout */
+/* Container, Theme Toggle & Shared Footer Layout */
 
 .container {
   width: 100%;
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: var(--background-primary);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   padding-top: var(--header-height);
   box-sizing: border-box;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Cabeçalho no Tema Escuro */
+[data-theme="dark"] header {
+  background: linear-gradient(90deg, #3d1608 0%, #541f0c 50%, #451909 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Botão de alternância Claro / Escuro no Cabeçalho */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color 0.2s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-btn:hover {
+  background: transparent;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle-btn {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle-btn:focus {
+  outline: none;
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+}
+
+.theme-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  display: block;
 }
 
 /* Map container */
@@ -21,24 +91,111 @@
   background: #e5e5e5;
 }
 
-/* Footer sections */
+/* Rodapé compartilhado */
 .footer_banner {
+  width: 100%;
   background-color: var(--background-footer);
-  padding-top: var(--spacing-xxl);
-  padding-bottom: var(--spacing-xxl);
-  margin-bottom: 0;
   background-image: url(../images/pattern.png);
   background-repeat: repeat;
+  border-top: 3px solid var(--primary-color);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-xxl);
+  margin-top: var(--spacing-xxl);
+  margin-bottom: 0;
+  box-sizing: border-box;
+  transition: background-color 0.25s ease;
 }
 
-.copyright {
+.footer_banner .hero_header {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
   text-align: center;
-  padding-top: var(--spacing-md);
-  padding-bottom: var(--spacing-md);
+  margin: 0 0 22px 0;
+  letter-spacing: 3.5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Grade de Cápsulas Uniformes para as Logos */
+.footer-logos {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.footer-logos a {
+  width: 172px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  background: var(--logo-tile-bg);
+  border: 1px solid var(--logo-tile-border);
+  border-radius: var(--border-radius-md);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.footer-logos a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="dark"] .footer-logos a:hover {
+  background: rgba(245, 240, 234, 0.62);
+}
+
+.footer-logos img {
+  max-height: 46px;
+  max-width: 142px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Barra de Copyright */
+.copyright {
+  width: 100%;
+  text-align: center;
+  padding: 15px var(--spacing-md);
   background-color: var(--background-copyright);
-  color: var(--text-white);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
   text-transform: uppercase;
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-normal);
   letter-spacing: var(--letter-spacing-md);
-  border-top-width: 2px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle-btn {
+    margin-right: 10px;
+  }
+
+  .footer-logos {
+    gap: 10px;
+  }
+
+  .footer-logos a {
+    width: calc(50% - 10px);
+    max-width: 165px;
+    height: 64px;
+    padding: 8px 10px;
+  }
+
+  .footer-logos img {
+    max-height: 40px;
+    max-width: 126px;
+  }
 }

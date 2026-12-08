@@ -140,10 +140,10 @@ class HistoricalFactsManager {
       fact.year <= year && fact.year >= year - 10
     );
     
-    // Aplicar filtro por categoria, se houver filtros ativos
+// Aplicar filtro por categoria, se houver filtros ativos
     if (this.activeFilters.length > 0) {
       relevantFacts = relevantFacts.filter(fact => 
-        this.activeFilters.includes(fact.category)
+        fact.category && this.activeFilters.includes(fact.category.toLowerCase())
       );
     }
     
@@ -405,9 +405,9 @@ class HistoricalFactsManager {
       },
       {
         year: 1849,
-        title: "Demolição paricial da Pedra de Itapuca",
+        title: "Demolição parcial da Pedra de Itapuca",
         description: "A Pedra de Itapuca foi demolida parcialmente em 1849, para a contução da avenida ligando os bairros do Ingá a Icaraí.",
-        category: "Urbanismo",
+        category: "urbanismo",
         location: {
           lat: -22.9056,
           lon: -43.1198,

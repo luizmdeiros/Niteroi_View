@@ -66,6 +66,9 @@ class SearchManager {
   /**
    * Adiciona estilos CSS para a interface de busca
    */
+ /**
+   * Adiciona estilos CSS para a interface de busca
+   */
   addSearchStyles() {
     if (!document.getElementById('search-styles')) {
       const style = document.createElement('style');
@@ -73,134 +76,260 @@ class SearchManager {
       style.textContent = `
         .search-container {
           position: absolute;
-          top: 10px;
-          left: 50px;
+          top: 16px;
+          left: 66px;
           z-index: 1000;
-          width: 300px;
-          max-width: 90%;
-          background: white;
-          border-radius: 8px;
-          box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+          width: 310px;
+          max-width: calc(100vw - 84px);
+          background: rgba(250, 245, 238, 0.94);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid #e2d3c3;
+          border-radius: 12px;
+          box-shadow: 0 6px 20px rgba(58, 35, 28, 0.15);
+          font-family: var(--font-family-secondary);
           overflow: hidden;
-          transition: width 0.3s ease;
+          transition:
+            width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
         }
-        
-        /* Estilo para o container colapsado (apenas mostra o botão) */
+
+        .search-container:focus-within {
+          border-color: #8a3d28;
+          box-shadow: 0 8px 24px rgba(115, 42, 15, 0.2);
+        }
+
+        /* Estado recolhido (apenas o botão da lupa) */
         .search-container.collapsed {
-          width: 40px;
-          height: 40px;
-          overflow: hidden;
+          width: 42px;
+          height: 42px;
         }
-        
+
         .search-container.collapsed #search-input {
           width: 0;
           padding: 0;
           opacity: 0;
+          pointer-events: none;
         }
-        
+
         .search-form {
           display: flex;
+          align-items: stretch;
           width: 100%;
+          height: 42px;
         }
-        
+
         #search-input {
           flex: 1;
-          padding: 12px 15px;
+          min-width: 0;
+          padding: 0 14px;
           border: none;
           outline: none;
-          font-size: 14px;
-          font-family: Arial, sans-serif;
-          transition: width 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+          background: transparent;
+          color: #3a231c;
+          font-size: 13.5px;
+          font-family: var(--font-family-secondary);
+          transition: width 0.3s ease, padding 0.3s ease, opacity 0.25s ease;
         }
-        
+
+        #search-input::placeholder {
+          color: #8c7b6e;
+        }
+
         #search-button {
-          background: var(--primary-color);
+          background: var(--primary-color, #732a0f);
           border: none;
-          color: white;
-          min-width: 40px;
+          color: #fdf8f4;
+          min-width: 42px;
+          height: 42px;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: background 0.2s;
           flex-shrink: 0;
-          outline: none;     
+          outline: none;
+          transition: background-color 0.18s ease, transform 0.12s ease;
         }
-        
+
         #search-button:hover {
-          background: var(--primary-color);
+          background: #8a3d28;
         }
-        
+
+        #search-button:active {
+          transform: scale(0.94);
+        }
+
         #search-button svg {
-          width: 20px;
-          height: 40px;
-          fill: white;
+          width: 19px;
+          height: 19px;
+          fill: currentColor;
         }
-        
+
         .search-results {
           max-height: 300px;
           overflow-y: auto;
           display: none;
+          background: rgba(255, 253, 250, 0.97);
+          border-top: 1px solid #ecdfd2;
+          scrollbar-width: thin;
         }
-        
+
         .search-results.active {
           display: block;
+          animation: searchResultsIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        
-        .search-result-item {
-          padding: 10px 15px;
-          border-bottom: 1px solid #eee;
-          cursor: pointer;
-          transition: background 0.2s;
+
+        @keyframes searchResultsIn {
+          from {
+            opacity: 0;
+            transform: translateY(-4px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
-        
-        .search-result-item:hover {
-          background: #f5f5f5;
-        }
-        
-        .search-result-title {
-          font-weight: bold;
-          margin-bottom: 3px;
-        }
-        
-        .search-result-info {
-          font-size: 12px;
-          color: #666;
-          margin-bottom: 3px;
-        }
-        
-        .search-result-type {
-          font-size: 11px;
-          color: #1976d2;
-          text-transform: uppercase;
-        }
-        
-        .search-no-results {
-          padding: 15px;
-          text-align: center;
-          color: #666;
-        }
-        
+
         .search-results-count {
-          padding: 8px 15px;
-          font-size: 12px;
-          background: #f5f5f5;
-          border-bottom: 1px solid #eee;
+          padding: 7px 14px;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #7a6a5e;
+          background: #f5ebe3;
+          border-bottom: 1px solid #ecdfd2;
         }
-        
+
         .search-results-list {
           list-style: none;
           margin: 0;
           padding: 0;
         }
-        
-        @media (max-width: 768px) {
+
+        .search-result-item {
+          padding: 10px 14px;
+          border-bottom: 1px solid #f0e6dc;
+          cursor: pointer;
+          transition: background-color 0.16s ease, padding-left 0.16s ease;
+        }
+
+        .search-result-item:last-child {
+          border-bottom: none;
+        }
+
+        .search-result-item:hover {
+          background: #fcf5ef;
+          padding-left: 18px;
+        }
+
+        .search-result-title {
+          font-weight: 700;
+          font-size: 13px;
+          color: #3a231c;
+          margin-bottom: 2px;
+        }
+
+        .search-result-info {
+          font-size: 11.5px;
+          color: #7a6a5e;
+          margin-bottom: 5px;
+          line-height: 1.35;
+        }
+
+        .search-result-type {
+          display: inline-block;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.4px;
+          color: #8a3d28;
+          background: #f5ebe3;
+          border: 1px solid #e6d5c8;
+          padding: 1px 7px;
+          border-radius: 999px;
+          text-transform: uppercase;
+        }
+
+        .search-no-results {
+          padding: 16px 14px;
+          text-align: center;
+          font-size: 13px;
+          font-style: italic;
+          color: #8c7b6e;
+        }
+
+        /* Tema Escuro — Barra de Busca */
+        [data-theme="dark"] .search-container {
+          background: rgba(24, 20, 18, 0.94);
+          border-color: rgba(255, 255, 255, 0.14);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="dark"] .search-container:focus-within {
+          border-color: #c96a4e;
+        }
+
+        [data-theme="dark"] #search-input {
+          color: #f2ede8;
+        }
+
+        [data-theme="dark"] #search-input::placeholder {
+          color: #9e948b;
+        }
+
+        [data-theme="dark"] #search-button {
+          background: #9c462e;
+          color: #ffffff;
+        }
+
+        [data-theme="dark"] #search-button:hover {
+          background: #b8563b;
+        }
+
+        [data-theme="dark"] .search-results {
+          background: rgba(26, 22, 19, 0.98);
+          border-top-color: #38302a;
+        }
+
+        [data-theme="dark"] .search-results-count {
+          background: #2e241f;
+          border-bottom-color: #38302a;
+          color: #bfb5ac;
+        }
+
+        [data-theme="dark"] .search-result-item {
+          border-bottom-color: #302823;
+        }
+
+        [data-theme="dark"] .search-result-item:hover {
+          background: #2e241f;
+        }
+
+        [data-theme="dark"] .search-result-title {
+          color: #f2ede8;
+        }
+
+        [data-theme="dark"] .search-result-info,
+        [data-theme="dark"] .search-no-results {
+          color: #a89f96;
+        }
+
+        [data-theme="dark"] .search-result-type {
+          background: #382821;
+          border-color: #573b30;
+          color: #f0b9a6;
+        }
+
+        @media (max-width: 767px) {
           .search-container {
-            width: 250px;
+            top: 10px;
+            left: 58px;
+            width: 260px;
+            max-width: calc(100vw - 70px);
           }
-          
+
           .search-container.collapsed {
-            width: 40px;
+            width: 42px;
+            height: 42px;
           }
         }
       `;
@@ -547,41 +676,33 @@ displayResults() {
   }
 
   /**
-   * Navega até um resultado específico
+   * Navega até um resultado específico e abre o popup correspondente
    */
   navigateToResult(index) {
     const result = this.searchResults[index];
     if (!result) return;
-    
-    // Obtém a geometria e centraliza o mapa
+
     const geometry = result.geometry;
     const extent = geometry.getExtent();
-    
-    // Anima o zoom para o resultado
+    const center = ol.extent.getCenter(extent);
+    const anchorCoord = typeof geometry.getClosestPoint === 'function'
+      ? geometry.getClosestPoint(center)
+      : center;
+
+    // Anima o zoom para o resultado considerando a barra inferior da timeline
     this.map.getView().fit(extent, {
-      duration: 1000,
-      padding: [50, 50, 50, 50],
+      duration: 850,
+      padding: [80, 50, 170, 50],
       maxZoom: 18
     });
-    
-    // Simula um clique no mapa para mostrar o popup
+
     setTimeout(() => {
-      const center = ol.extent.getCenter(extent);
-      const pixel = this.map.getPixelFromCoordinate(center);
-      
-      // Dispara um evento de clique simulado
-      const clickEvent = new CustomEvent('click', {
-        bubbles: true,
-        cancelable: true
+      this.map.dispatchEvent({
+        type: 'open-feature-popup',
+        feature: result.feature,
+        coordinate: anchorCoord
       });
-      
-      // Adiciona propriedades do evento de clique do OpenLayers
-      clickEvent.pixel = pixel;
-      clickEvent.coordinate = center;
-      
-      // Dispara o evento no mapa
-      this.map.dispatchEvent(clickEvent);
-    }, 1100);
+    }, 900);
   }
 
   /**
@@ -592,7 +713,7 @@ clearResults() {
   this.resultsContainer.innerHTML = '';
   this.resultsContainer.classList.remove('active');   // <-- ADICIONAR ESTA LINHA
 }
-}
+} 
 
 // Exporta a classe para uso global
 window.SearchManager = SearchManager;

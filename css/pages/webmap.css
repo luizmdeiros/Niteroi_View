@@ -1,6 +1,5 @@
-/* WebMap Page Specific Styles */
+/* WebMap Page Specific Styles (Tema Claro & Escuro) */
 
-/* Garantir que o container ocupe toda a largura */
 .container {
   width: 100vw;
   margin: 0;
@@ -10,7 +9,6 @@
   position: relative;
 }
 
-/* Garantir que o mapa ocupe 100% da largura */
 #map {
   position: absolute;
   top: var(--header-height);
@@ -21,52 +19,76 @@
   height: calc(100vh - var(--header-height));
   margin: 0;
   padding: 0;
+  background-color: #98daee;
 }
 
-/* Media query para dispositivos pequenos */
-@media (max-width: 767px) {
-  .container {
-    width: 100vw;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  #map {
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100vw;
-    height: calc(100vh - var(--header-height));
-    margin: 0;
-    padding: 0;
-  }
-  }
-
-/* Timeline container ajustes */
-#timeline-container {
-  width: 100%;
-  margin: 0;
-  padding: 0 15px;
-  box-sizing: border-box;
+[data-theme="dark"] #map {
+  background-color: #2d3f4e;
 }
 
-/* Popup styles specific to the map */
+#map .ol-zoom {
+  top: 16px;
+  left: 16px;
+  background: rgba(250, 245, 238, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #e2d3c3;
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow: 0 4px 14px rgba(58, 35, 28, 0.14);
+}
+
+#map .ol-zoom button {
+  width: 30px;
+  height: 30px;
+  margin: 2px;
+  border-radius: 7px;
+  background-color: transparent;
+  color: #6b3a2c;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+#map .ol-zoom button:hover {
+  background-color: #8a3d28;
+  color: #fdf8f4;
+}
+
+#map .ol-zoom button:active {
+  transform: scale(0.93);
+}
+
 .ol-popup {
   position: absolute;
-  background-color: var(--background-primary);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--border-radius-sm);
-  border: 1px solid var(--border-color);
-  bottom: 12px;
+  background: rgba(255, 253, 250, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 28px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d8cfc2;
+  bottom: 14px;
   left: -50px;
-  min-width: 180px;
-  box-shadow: var(--shadow-md);
+  min-width: 210px;
+  max-width: 300px;
+  color: #3a231c;
+  box-shadow: 0 8px 24px rgba(58, 35, 28, 0.18);
   font-family: var(--font-family-secondary);
-  font-size: var(--font-size-base);
+  font-size: 13px;
+  line-height: 1.45;
+  animation: popupPopIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popupPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .ol-popup:after,
@@ -81,27 +103,87 @@
 }
 
 .ol-popup:after {
-  border-top-color: var(--background-primary);
+  border-top-color: rgba(255, 253, 250, 0.96);
+  border-width: 9px;
+  left: 48px;
+  margin-left: -9px;
+}
+
+.ol-popup:before {
+  border-top-color: #d8cfc2;
   border-width: 10px;
   left: 48px;
   margin-left: -10px;
 }
 
-.ol-popup:before {
-  border-top-color: var(--border-color);
-  border-width: 11px;
-  left: 48px;
-  margin-left: -11px;
-}
-
 .ol-popup-closer {
   text-decoration: none;
   position: absolute;
-  top: 2px;
-  right: var(--spacing-sm);
-  color: var(--text-secondary);
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #8c7b6e;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ol-popup-closer:hover {
+  background-color: #f5ebe3;
+  color: #8a3d28;
 }
 
 .ol-popup-closer:after {
-  content: "✖";
+  content: "✕";
+}
+
+/* Tema Escuro no Mapa (Zoom e Popups) */
+[data-theme="dark"] #map .ol-zoom {
+  background: rgba(26, 22, 19, 0.9);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] #map .ol-zoom button {
+  color: #e8ddd3;
+}
+
+[data-theme="dark"] #map .ol-zoom button:hover {
+  background-color: #9c462e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .ol-popup {
+  background: rgba(26, 22, 19, 0.96);
+  border-color: #3d342e;
+  color: #f2ede8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .ol-popup:after {
+  border-top-color: rgba(26, 22, 19, 0.96);
+}
+
+[data-theme="dark"] .ol-popup:before {
+  border-top-color: #3d342e;
+}
+
+[data-theme="dark"] .ol-popup-closer {
+  color: #a89f96;
+}
+
+[data-theme="dark"] .ol-popup-closer:hover {
+  background-color: #382821;
+  color: #f4c6b6;
+}
+
+@media (max-width: 767px) {
+  #map .ol-zoom {
+    top: 10px;
+    left: 10px;
+  }
 }

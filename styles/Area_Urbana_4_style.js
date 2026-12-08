@@ -1,32 +1,25 @@
 var size = 0;
 var placement = 'point';
 
-var style_Area_Urbana_4 = function(feature, resolution){
-    var context = {
-        feature: feature,
-        variables: {}
-    };
-    
-    var labelText = ""; 
-    var value = feature.get("");
-    var labelFont = "10px, sans-serif";
-    var labelFill = "#000000";
-    var bufferColor = "";
-    var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
-    var placement = 'point';
-    if ("" !== null) {
-        labelText = String("");
-    }
-    var style = [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgb(219, 219, 219)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.0}),
-        fill: new ol.style.Fill({color: 'rgba(219,219,219,1)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth)
-    })];
+function isDarkThemeMap() {
+    return typeof document !== 'undefined' &&
+        document.documentElement.getAttribute('data-theme') === 'dark';
+}
 
-    return style;
+var style_Area_Urbana_4 = function(feature, resolution) {
+    var dark = isDarkThemeMap();
+    // Grafite escuro suave para integrar com o mar e os morros no modo noturno
+    var corUrbana = dark ? 'rgba(42, 46, 52, 1.0)' : 'rgba(226, 224, 219, 1.0)';
+
+    return [
+        new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: corUrbana,
+                width: 0.0
+            }),
+            fill: new ol.style.Fill({
+                color: corUrbana
+            })
+        })
+    ];
 };

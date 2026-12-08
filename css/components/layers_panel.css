@@ -1,20 +1,26 @@
 #timeline-layers-panel {
   max-height: 0;
+  opacity: 0;
   overflow: hidden;
-  margin-top: 5px;
+  margin-top: 0;
   border-radius: var(--border-radius-lg);
-  transition: max-height 0.25s ease;
+  transition:
+    max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    margin-top 0.25s ease;
 }
 
 #timeline-layers-panel.expanded {
   max-height: min(420px, 52vh);
+  opacity: 1;
+  margin-top: 10px;
   overflow-y: auto;
   padding: 0;
   background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e6d5c8;
   box-shadow: var(--shadow-md);
 }
 
-/* Barra de sub-abas fixada no topo ao rolar */
 .layers-subtabs {
   position: sticky;
   top: 0;
@@ -40,17 +46,16 @@
   transition: color 0.2s, border-color 0.2s;
 }
 
-.layers-subtab:hover {
-  color: #8a3d28;
+.layers-subtab:hover,
+.layers-subtab.active {
+  color: var(--primary-color);
 }
 
 .layers-subtab.active {
-  color: #8a3d28;
   font-weight: 700;
-  border-bottom-color: #8a3d28;
+  border-bottom-color: var(--primary-color);
 }
 
-/* Área interna da sub-aba */
 .ma-wrap {
   padding: 12px 15px 15px;
   font-family: var(--font-family-secondary);
@@ -80,7 +85,6 @@
   border-radius: 999px;
 }
 
-/* Linha do tempo em miniatura com marcadores dos mapas datados */
 .ma-timeline {
   position: relative;
   height: 32px;
@@ -136,7 +140,6 @@
   right: 0;
 }
 
-/* Lista de cartões de camadas */
 .ma-panel {
   background: #ffffff;
   border: 1px solid #d8cfc2;
@@ -211,7 +214,6 @@
   text-overflow: ellipsis;
 }
 
-/* Botão de ficha técnica (i) */
 .ma-icon {
   display: inline-flex;
   align-items: center;
@@ -240,7 +242,6 @@
   fill: currentColor;
 }
 
-/* Switch de ativação da camada */
 .ma-sw {
   width: 38px;
   height: 22px;
@@ -275,19 +276,12 @@
   left: 19px;
 }
 
-.ma-sw:focus-visible,
-.ma-icon:focus-visible,
-.ma-btn-extent:focus-visible {
-  outline: 2px solid #d8a583;
-  outline-offset: 2px;
-}
-
-/* Área expandida (opacidade, extensão e ficha) */
 .ma-more {
   margin: 10px 0 2px 58px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  animation: panelContentFadeIn 0.22s ease;
 }
 
 .ma-ctrl {
@@ -318,11 +312,6 @@
   border: 2px solid #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   cursor: pointer;
-  transition: transform 0.12s ease;
-}
-
-.ma-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
 }
 
 .ma-range::-moz-range-thumb {
@@ -376,7 +365,6 @@
   fill: currentColor;
 }
 
-/* Ficha de metadados */
 .ma-fic {
   display: grid;
   grid-template-columns: 125px 1fr;
@@ -401,12 +389,8 @@
 }
 
 .ma-fic a {
-  color: #8a3d28;
+  color: var(--primary-color);
   text-decoration: underline;
-}
-
-.ma-fic a:hover {
-  color: #4a1b0a;
 }
 
 .ph {
@@ -421,6 +405,123 @@
   font-style: italic;
   padding: 16px;
   text-align: center;
+}
+
+/* =========================================================
+   TEMA ESCURO (PAINEL DE CAMADAS)
+   ========================================================= */
+[data-theme="dark"] #timeline-layers-panel.expanded {
+  background-color: rgba(24, 20, 18, 0.96);
+  border-color: #3d342e;
+}
+
+[data-theme="dark"] .layers-subtabs {
+  background-color: rgba(24, 20, 18, 0.98);
+  border-bottom-color: #38302a;
+}
+
+[data-theme="dark"] .ma-header-title {
+  color: #e6d9ce;
+}
+
+[data-theme="dark"] .ma-count {
+  background: #382821;
+  border-color: #573b30;
+  color: #f0b9a6;
+}
+
+[data-theme="dark"] .ma-timeline-track {
+  background: #473d36;
+}
+
+[data-theme="dark"] .ma-dot {
+  background: #231e1b;
+  border-color: #c96a4e;
+}
+
+[data-theme="dark"] .ma-dot.on {
+  background: #c96a4e;
+}
+
+[data-theme="dark"] .ma-panel {
+  background: #231e1b;
+  border-color: #3d342e;
+}
+
+[data-theme="dark"] .ma-row {
+  border-bottom-color: #352d28;
+}
+
+[data-theme="dark"] .ma-row.on {
+  background: #2e241f;
+}
+
+[data-theme="dark"] .ma-year {
+  background: #332b26;
+  color: #ded4cb;
+}
+
+[data-theme="dark"] .ma-row.on .ma-year {
+  background: #9c462e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .ma-title {
+  color: #f2ede8;
+}
+
+[data-theme="dark"] .ma-sub,
+[data-theme="dark"] .ma-timeline-min,
+[data-theme="dark"] .ma-timeline-max {
+  color: #a89f96;
+}
+
+[data-theme="dark"] .ma-icon:hover,
+[data-theme="dark"] .ma-icon.open {
+  background: #382821;
+  border-color: #573b30;
+  color: #f0b9a6;
+}
+
+[data-theme="dark"] .ma-sw {
+  background: #473d36;
+}
+
+[data-theme="dark"] .ma-sw.on {
+  background: #9c462e;
+}
+
+[data-theme="dark"] .ma-ctrl {
+  color: #d4cbc2;
+}
+
+[data-theme="dark"] .ma-range {
+  background: #473d36;
+}
+
+[data-theme="dark"] .ma-btn-extent {
+  background: #2b2521;
+  border-color: #453b35;
+  color: #e8ddd3;
+}
+
+[data-theme="dark"] .ma-btn-extent:hover {
+  background: #382821;
+  border-color: #c96a4e;
+  color: #f4c6b6;
+}
+
+[data-theme="dark"] .ma-fic {
+  background: #1d1916;
+  border-color: #38302a;
+}
+
+[data-theme="dark"] .ma-fic dt {
+  color: #a89f96;
+}
+
+[data-theme="dark"] .ma-fic dd {
+  color: #ebe5df;
 }
 
 @media (max-width: 600px) {

@@ -4,6 +4,7 @@
 @import url('base/variables.css');
 @import url('base/reset.css');
 @import url('base/typography.css');
+@import url('base/bordas.css');
 
 /* Layout */
 @import url('layout/container.css');
@@ -22,3 +23,4 @@
 
 /* Utilities */
 @import url('utils/responsive.css');
+
